@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mohamed Faiez ABID – Ingénieur Python senior · Backend · Data · IA générative</title>
+<meta name="description" content="Ingénieur Python senior (7 ans) : backend Django/FastAPI, données, industrialisation CI/CD, IA générative (LLM, RAG, agents).">
+<style>
+  :root {
+    --bg: #0f1720; --bg2: #16212d; --card: #1b2836; --text: #e6edf3; --muted: #9fb0c0;
+    --accent: #4fb3ff; --accent2: #7ee0b8; --line: #2a3a4c;
+  }
+  @media (prefers-color-scheme: light) {
+    :root { --bg: #f7f9fb; --bg2: #eef3f7; --card: #ffffff; --text: #14202b; --muted: #5a6b7b;
+            --accent: #1f6fd1; --accent2: #128a63; --line: #dbe3ea; }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; background: var(--bg);
+         color: var(--text); line-height: 1.6; font-size: 16px; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 24px; }
+
+  nav { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 88%, transparent);
+        backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  nav .wrap { display: flex; justify-content: space-between; align-items: center; height: 58px; }
+  nav .brand { font-weight: 700; color: var(--text); }
+  nav ul { display: flex; gap: 22px; list-style: none; font-size: 15px; }
+  nav ul a { color: var(--muted); }
+  nav ul a:hover { color: var(--text); text-decoration: none; }
+
+  header.hero { padding: 96px 0 72px; }
+  .tag { display: inline-block; font-size: 13px; letter-spacing: .04em; color: var(--accent2);
+         border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; margin-bottom: 20px; }
+  h1 { font-size: clamp(34px, 6vw, 54px); line-height: 1.1; letter-spacing: -.02em; }
+  .hero p.lead { font-size: 20px; color: var(--muted); margin: 18px 0 30px; max-width: 680px; }
+  .btns { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn { padding: 11px 20px; border-radius: 10px; font-weight: 600; font-size: 15px; border: 1px solid var(--line); color: var(--text); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn:hover { text-decoration: none; filter: brightness(1.08); }
+
+  section { padding: 64px 0; border-top: 1px solid var(--line); }
+  h2 { font-size: 28px; margin-bottom: 28px; letter-spacing: -.01em; }
+  h2 span { color: var(--accent); }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-top: 28px; }
+  .stat { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; }
+  .stat b { display: block; font-size: 26px; color: var(--accent); }
+  .stat span { color: var(--muted); font-size: 14px; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 22px; }
+  .card h3 { font-size: 17px; margin-bottom: 12px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { font-size: 13px; background: var(--bg2); border: 1px solid var(--line); border-radius: 999px; padding: 3px 11px; }
+  .chip.wip { border-style: dashed; color: var(--muted); }
+
+  .timeline { position: relative; padding-left: 26px; }
+  .timeline::before { content: ""; position: absolute; left: 6px; top: 6px; bottom: 6px; width: 2px; background: var(--line); }
+  .job { position: relative; margin-bottom: 30px; }
+  .job::before { content: ""; position: absolute; left: -25px; top: 7px; width: 12px; height: 12px; border-radius: 50%;
+                 background: var(--accent); box-shadow: 0 0 0 4px var(--bg); }
+  .job .head { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 16px; }
+  .job h3 { font-size: 18px; }
+  .job .date { color: var(--muted); font-size: 14px; }
+  .job .ctx { color: var(--muted); font-size: 15px; margin: 4px 0 8px; }
+  .job ul { padding-left: 18px; }
+  .job li { margin-bottom: 4px; }
+
+  .project { display: flex; flex-direction: column; gap: 10px; }
+  .status { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; }
+  .status.done { color: var(--accent2); }
+  .status.wip { color: #e0a84f; }
+
+  footer { padding: 48px 0 60px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+  .contact { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 20px; }
+
+  @media (max-width: 640px) { nav ul { display: none; } header.hero { padding: 64px 0 48px; } }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top">M. Faiez ABID</a>
+    <ul>
+      <li><a href="#apropos">Profil</a></li>
+      <li><a href="#competences">Compétences</a></li>
+      <li><a href="#experience">Expérience</a></li>
+      <li><a href="#projets">Projets</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <span class="tag">Ouvert à un CDI · Paris / Île-de-France ou full remote</span>
+    <h1>Mohamed Faiez ABID</h1>
+    <p class="lead">Ingénieur Python senior : backend, données et industrialisation. J'apporte la rigueur de la mise en production aux projets d'IA générative (LLM, RAG, agents).</p>
+    <div class="btns">
+      <a class="btn primary" href="#contact">Me contacter</a>
+      <a class="btn" href="https://github.com/Faiez92" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn" href="https://linkedin.com/in/mohammed-faiez-abid-409078124" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+</header>
+
+<section id="apropos">
+  <div class="wrap">
+    <h2><span>01.</span> Profil</h2>
+    <p>Ingénieur Python avec <b>7 ans d'expérience</b> dans la conception, le développement et l'industrialisation d'applications métier pour la banque, l'énergie, l'industrie et le transport. Je pars d'un besoin métier pour concevoir l'architecture, développer et mener la solution jusqu'en production : API, intégration de données issues de plusieurs systèmes, tests, CI/CD, Docker et Kubernetes.</p>
+    <p style="margin-top:12px">J'ai été référent technique d'une équipe de 5 développeurs (choix d'architecture, revues de code, validation des livraisons). Je me forme aujourd'hui à l'IA générative et à l'ingénierie des LLM, avec l'objectif d'appliquer cette culture de la production à des projets d'IA appliquée.</p>
+    <div class="stats">
+      <div class="stat"><b>7 ans</b><span>de développement Python</span></div>
+      <div class="stat"><b>6</b><span>applications métier livrées</span></div>
+      <div class="stat"><b>5</b><span>développeurs encadrés techniquement</span></div>
+      <div class="stat"><b>Bac+6</b><span>diplôme d'ingénieur</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="competences">
+  <div class="wrap">
+    <h2><span>02.</span> Compétences</h2>
+    <div class="grid">
+      <div class="card"><h3>Backend</h3><div class="chips">
+        <span class="chip">Python</span><span class="chip">Django</span><span class="chip">Django REST Framework</span>
+        <span class="chip">FastAPI</span><span class="chip">Flask</span><span class="chip">API REST</span><span class="chip">Celery</span>
+      </div></div>
+      <div class="card"><h3>Données</h3><div class="chips">
+        <span class="chip">PostgreSQL</span><span class="chip">MySQL</span><span class="chip">MongoDB</span><span class="chip">SQL avancé</span>
+        <span class="chip">Pandas</span><span class="chip">NumPy</span><span class="chip">Traitements batch</span>
+      </div></div>
+      <div class="card"><h3>Industrialisation</h3><div class="chips">
+        <span class="chip">Docker</span><span class="chip">Kubernetes</span><span class="chip">Jenkins</span><span class="chip">GitLab CI/CD</span>
+        <span class="chip">GitHub Actions</span><span class="chip">Azure DevOps</span><span class="chip">Linux</span>
+      </div></div>
+      <div class="card"><h3>Qualité</h3><div class="chips">
+        <span class="chip">Pytest</span><span class="chip">Tests d'intégration</span><span class="chip">SonarQube</span>
+        <span class="chip">Revues de code</span><span class="chip">Dette technique</span>
+      </div></div>
+      <div class="card"><h3>IA générative <small style="color:var(--muted);font-weight:400">(en formation)</small></h3><div class="chips">
+        <span class="chip wip">LLM</span><span class="chip wip">RAG</span><span class="chip wip">LangChain</span>
+        <span class="chip wip">Agents</span><span class="chip wip">Embeddings</span><span class="chip wip">ChromaDB</span>
+      </div></div>
+      <div class="card"><h3>Développement assisté par l'IA</h3><div class="chips">
+        <span class="chip">Claude Code</span><span class="chip">Prompting pour le code</span>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <h2><span>03.</span> Expérience</h2>
+    <div class="timeline">
+      <div class="job">
+        <div class="head"><h3>Société Générale – Développeur Python / DevOps</h3><span class="date">10/2024 – 10/2026</span></div>
+        <p class="ctx">Plateforme interne de gestion prévisionnelle des effectifs et de pilotage budgétaire, utilisée par plusieurs Business Units.</p>
+        <ul>
+          <li>Fonctionnalités Django et API REST d'échange avec plusieurs applications internes du groupe.</li>
+          <li>Modèle PostgreSQL : index, optimisation des requêtes, procédures SQL sur les écrans critiques.</li>
+          <li>Traitements batch et tâches planifiées (Celery) de nettoyage et de mise à jour des données.</li>
+          <li>Docker, Jenkins, Harbor, Kubernetes ; support de production et résolution d'incidents.</li>
+        </ul>
+      </div>
+      <div class="job">
+        <div class="head"><h3>SAIPEM – Développeur Backend Python / Référent technique</h3><span class="date">03/2023 – 07/2024</span></div>
+        <p class="ctx">Plateforme de simulation et de suivi des coûts de projets offshore, conçue de zéro, utilisée par plusieurs centaines d'utilisateurs.</p>
+        <ul>
+          <li>Pilotage technique d'une équipe de 5 : architecture, organisation des développements, revues de code.</li>
+          <li>Architecture Django et modèle PostgreSQL ; SSO, habilitations, modules de simulation budgétaire.</li>
+          <li>Intégration de données issues d'autres systèmes d'information ; Azure DevOps, Docker, Azure App Service.</li>
+        </ul>
+      </div>
+      <div class="job">
+        <div class="head"><h3>Saint-Gobain – Développeur Python / DevOps</h3><span class="date">10/2022 – 01/2023</span></div>
+        <p class="ctx">Refonte d'applications industrielles de suivi de la production, de la maintenance et de la qualité.</p>
+        <ul><li>Microservices Flask et API REST, optimisation MySQL, Docker Compose et GitLab CI/CD.</li></ul>
+      </div>
+      <div class="job">
+        <div class="head"><h3>Flowbird – Ingénieur Développement Python</h3><span class="date">09/2021 – 09/2022</span></div>
+        <p class="ctx">Supervision de véhicules et maintenance préventive pour le transport public.</p>
+        <ul><li>Services Flask et API REST, synchronisation véhicules / systèmes centraux, mise à jour à distance via RPC.</li></ul>
+      </div>
+      <div class="job">
+        <div class="head"><h3>Infinity Management – Ingénieur Développement Python</h3><span class="date">07/2020 – 08/2021</span></div>
+        <p class="ctx">Gestion de mandats immobiliers : signature électronique, paiement en ligne, archivage sécurisé.</p>
+        <ul><li>Applications Django, API REST, intégration de Stripe, Yousign et d'un coffre-fort numérique.</li></ul>
+      </div>
+      <div class="job">
+        <div class="head"><h3>SoftCatalyst – Ingénieur Développement Python</h3><span class="date">07/2019 – 07/2020</span></div>
+        <p class="ctx">Certification de biens immobiliers et génération automatique de rapports d'évaluation.</p>
+        <ul><li>Traitement de gros volumes de données avec Pandas et NumPy ; dashboards et reporting Django.</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projets">
+  <div class="wrap">
+    <h2><span>04.</span> Projets</h2>
+    <div class="grid">
+      <div class="card project">
+        <span class="status done">En ligne</span>
+        <h3>Ce site portfolio</h3>
+        <p>Conçu et développé avec des outils d'IA générative, puis relu et ajusté à la main. La méthode (outils, prompts, corrections) est documentée dans le dépôt GitHub.</p>
+        <div class="chips"><span class="chip">HTML/CSS</span><span class="chip">Développement assisté par l'IA</span><span class="chip">GitHub Pages</span></div>
+      </div>
+      <div class="card project">
+        <span class="status wip">En cours</span>
+        <h3>Assistant IA sur mon parcours</h3>
+        <p>Un assistant qui répond aux questions sur mon expérience à partir de mon CV : RAG avec LangChain, API FastAPI, déploiement conteneurisé et CI/CD.</p>
+        <div class="chips"><span class="chip">FastAPI</span><span class="chip">LangChain</span><span class="chip">RAG</span><span class="chip">Docker</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <h2><span>05.</span> Contact</h2>
+    <p style="margin-bottom:16px;color:var(--text)">Je recherche un CDI chez un client final ou dans une startup, à Paris / Île-de-France ou en full remote.</p>
+    <div class="contact">
+      <a class="btn primary" href="mailto:faiez.abid@outlook.fr">faiez.abid@outlook.fr</a>
+      <a class="btn" href="https://linkedin.com/in/mohammed-faiez-abid-409078124" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://github.com/Faiez92" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <p>Diplôme d'ingénieur (Bac+6) – Ingénierie Logicielle &amp; Business Intelligence, IIT (2019) · Anglais courant · © <span id="y"></span> Mohamed Faiez ABID</p>
+  </div>
+</footer>
+
+<script>document.getElementById('y').textContent = new Date().getFullYear();</script>
+</body>
+</html>

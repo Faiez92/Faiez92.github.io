@@ -33,10 +33,12 @@
   nav ul { display: flex; gap: 22px; list-style: none; font-size: 15px; }
   nav ul a { color: var(--muted); }
   nav ul a:hover { color: var(--text); text-decoration: none; }
-  .theme-toggle { display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid var(--line);
+  .nav-actions { display: flex; align-items: center; gap: 8px; }
+  .theme-toggle, .lang-toggle { display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid var(--line);
                   border-radius: 10px; background: var(--bg2); color: var(--text); cursor: pointer; }
   .theme-toggle svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8;
                       stroke-linecap: round; stroke-linejoin: round; }
+  .lang-toggle { font: inherit; font-size: 13px; font-weight: 700; letter-spacing: .04em; }
 
   header.hero { padding: 96px 0 72px; }
   .tag { display: inline-block; font-size: 13px; letter-spacing: .04em; color: var(--accent2);
@@ -51,6 +53,7 @@
   section { padding: 64px 0; border-top: 1px solid var(--line); }
   h2 { font-size: 28px; margin-bottom: 28px; letter-spacing: -.01em; }
   h2 span { color: var(--accent); }
+  h2 span[data-i18n] { color: inherit; }
   .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-top: 28px; }
   .stat { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; }
   .stat b { display: block; font-size: 26px; color: var(--accent); }
@@ -92,26 +95,29 @@
   <div class="wrap">
     <a class="brand" href="#top">M. Faiez ABID</a>
     <ul>
-      <li><a href="#apropos">Profil</a></li>
-      <li><a href="#competences">Compétences</a></li>
-      <li><a href="#experience">Expérience</a></li>
-      <li><a href="#projets">Projets</a></li>
-      <li><a href="#contact">Contact</a></li>
+      <li><a href="#apropos" data-i18n="nav.profile">Profil</a></li>
+      <li><a href="#competences" data-i18n="nav.skills">Compétences</a></li>
+      <li><a href="#experience" data-i18n="nav.experience">Expérience</a></li>
+      <li><a href="#projets" data-i18n="nav.projects">Projets</a></li>
+      <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
     </ul>
-    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Basculer le thème">
-      <svg id="sun-icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg>
-      <svg id="moon-icon" aria-hidden="true" viewBox="0 0 24 24" hidden><path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"></path></svg>
-    </button>
+    <div class="nav-actions">
+      <button class="lang-toggle" id="lang-toggle" type="button" aria-label="Passer le site en anglais">EN</button>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Basculer le thème">
+        <svg id="sun-icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg>
+        <svg id="moon-icon" aria-hidden="true" viewBox="0 0 24 24" hidden><path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"></path></svg>
+      </button>
+    </div>
   </div>
 </nav>
 
 <header class="hero" id="top">
   <div class="wrap">
-    <span class="tag">Ouvert à un CDI · Paris / Île-de-France ou full remote</span>
+    <span class="tag" data-i18n="hero.tag">Ouvert à un CDI · Paris / Île-de-France ou full remote</span>
     <h1>Mohamed Faiez ABID</h1>
-    <p class="lead">Ingénieur Python senior : backend, données et industrialisation. J'apporte la rigueur de la mise en production aux projets d'IA générative (LLM, RAG, agents).</p>
+    <p class="lead" data-i18n="hero.lead">Ingénieur Python senior : backend, données et industrialisation. J'apporte la rigueur de la mise en production aux projets d'IA générative (LLM, RAG, agents).</p>
     <div class="btns">
-      <a class="btn primary" href="#contact">Me contacter</a>
+      <a class="btn primary" href="#contact" data-i18n="hero.cta">Me contacter</a>
       <a class="btn" href="https://github.com/Faiez92" target="_blank" rel="noopener">GitHub</a>
       <a class="btn" href="https://linkedin.com/in/mohammed-faiez-abid-409078124" target="_blank" rel="noopener">LinkedIn</a>
     </div>
@@ -120,44 +126,44 @@
 
 <section id="apropos">
   <div class="wrap">
-    <h2><span>01.</span> Profil</h2>
-    <p>Ingénieur Python avec <b>7 ans d'expérience</b> dans la conception, le développement et l'industrialisation d'applications métier pour la banque, l'énergie, l'industrie et le transport. Je pars d'un besoin métier pour concevoir l'architecture, développer et mener la solution jusqu'en production : API, intégration de données issues de plusieurs systèmes, tests, CI/CD, Docker et Kubernetes.</p>
-    <p style="margin-top:12px">J'ai été référent technique d'une équipe de 5 développeurs (choix d'architecture, revues de code, validation des livraisons). Je me forme aujourd'hui à l'IA générative et à l'ingénierie des LLM, avec l'objectif d'appliquer cette culture de la production à des projets d'IA appliquée.</p>
+    <h2><span>01.</span> <span data-i18n="profile.title">Profil</span></h2>
+    <p><span data-i18n="profile.p1a">Ingénieur Python avec </span><b data-i18n="profile.p1b">7 ans d'expérience</b><span data-i18n="profile.p1c"> dans la conception, le développement et l'industrialisation d'applications métier pour la banque, l'énergie, l'industrie et le transport. Je pars d'un besoin métier pour concevoir l'architecture, développer et mener la solution jusqu'en production : API, intégration de données issues de plusieurs systèmes, tests, CI/CD, Docker et Kubernetes.</span></p>
+    <p style="margin-top:12px" data-i18n="profile.p2">J'ai été référent technique d'une équipe de 5 développeurs (choix d'architecture, revues de code, validation des livraisons). Je me forme aujourd'hui à l'IA générative et à l'ingénierie des LLM, avec l'objectif d'appliquer cette culture de la production à des projets d'IA appliquée.</p>
     <div class="stats">
-      <div class="stat"><b>7 ans</b><span>de développement Python</span></div>
-      <div class="stat"><b>6</b><span>applications métier livrées</span></div>
-      <div class="stat"><b>5</b><span>développeurs encadrés techniquement</span></div>
-      <div class="stat"><b>Bac+6</b><span>diplôme d'ingénieur</span></div>
+      <div class="stat"><b data-i18n="stats.years">7 ans</b><span data-i18n="stats.yearsLabel">de développement Python</span></div>
+      <div class="stat"><b>6</b><span data-i18n="stats.appsLabel">applications métier livrées</span></div>
+      <div class="stat"><b>5</b><span data-i18n="stats.devsLabel">développeurs encadrés techniquement</span></div>
+      <div class="stat"><b>Bac+6</b><span data-i18n="stats.degreeLabel">diplôme d'ingénieur</span></div>
     </div>
   </div>
 </section>
 
 <section id="competences">
   <div class="wrap">
-    <h2><span>02.</span> Compétences</h2>
+    <h2><span>02.</span> <span data-i18n="skills.title">Compétences</span></h2>
     <div class="grid">
       <div class="card"><h3>Backend</h3><div class="chips">
         <span class="chip">Python</span><span class="chip">Django</span><span class="chip">Django REST Framework</span>
-        <span class="chip">FastAPI</span><span class="chip">Flask</span><span class="chip">API REST</span><span class="chip">Celery</span>
+        <span class="chip">FastAPI</span><span class="chip">Flask</span><span class="chip" data-i18n="chip.restApi">API REST</span><span class="chip">Celery</span>
       </div></div>
-      <div class="card"><h3>Données</h3><div class="chips">
-        <span class="chip">PostgreSQL</span><span class="chip">MySQL</span><span class="chip">MongoDB</span><span class="chip">SQL avancé</span>
-        <span class="chip">Pandas</span><span class="chip">NumPy</span><span class="chip">Traitements batch</span>
+      <div class="card"><h3 data-i18n="skills.data">Données</h3><div class="chips">
+        <span class="chip">PostgreSQL</span><span class="chip">MySQL</span><span class="chip">MongoDB</span><span class="chip" data-i18n="chip.advancedSql">SQL avancé</span>
+        <span class="chip">Pandas</span><span class="chip">NumPy</span><span class="chip" data-i18n="chip.batch">Traitements batch</span>
       </div></div>
-      <div class="card"><h3>Industrialisation</h3><div class="chips">
+      <div class="card"><h3 data-i18n="skills.delivery">Industrialisation</h3><div class="chips">
         <span class="chip">Docker</span><span class="chip">Kubernetes</span><span class="chip">Jenkins</span><span class="chip">GitLab CI/CD</span>
         <span class="chip">GitHub Actions</span><span class="chip">Azure DevOps</span><span class="chip">Linux</span>
       </div></div>
-      <div class="card"><h3>Qualité</h3><div class="chips">
-        <span class="chip">Pytest</span><span class="chip">Tests d'intégration</span><span class="chip">SonarQube</span>
-        <span class="chip">Revues de code</span><span class="chip">Dette technique</span>
+      <div class="card"><h3 data-i18n="skills.quality">Qualité</h3><div class="chips">
+        <span class="chip">Pytest</span><span class="chip" data-i18n="chip.integrationTests">Tests d'intégration</span><span class="chip">SonarQube</span>
+        <span class="chip" data-i18n="chip.codeReviews">Revues de code</span><span class="chip" data-i18n="chip.techDebt">Dette technique</span>
       </div></div>
-      <div class="card"><h3>IA générative <small style="color:var(--muted);font-weight:400">(en formation)</small></h3><div class="chips">
+      <div class="card"><h3><span data-i18n="skills.genai">IA générative</span> <small style="color:var(--muted);font-weight:400" data-i18n="skills.genaiNote">(en formation)</small></h3><div class="chips">
         <span class="chip wip">LLM</span><span class="chip wip">RAG</span><span class="chip wip">LangChain</span>
-        <span class="chip wip">Agents</span><span class="chip wip">Embeddings</span><span class="chip wip">ChromaDB</span>
+        <span class="chip wip" data-i18n="chip.agents">Agents</span><span class="chip wip">Embeddings</span><span class="chip wip">ChromaDB</span>
       </div></div>
-      <div class="card"><h3>Développement assisté par l'IA</h3><div class="chips">
-        <span class="chip">Claude Code</span><span class="chip">Prompting pour le code</span>
+      <div class="card"><h3 data-i18n="skills.aiDev">Développement assisté par l'IA</h3><div class="chips">
+        <span class="chip">Claude Code</span><span class="chip" data-i18n="chip.promptingCode">Prompting pour le code</span>
       </div></div>
     </div>
   </div>
@@ -165,46 +171,46 @@
 
 <section id="experience">
   <div class="wrap">
-    <h2><span>03.</span> Expérience</h2>
+    <h2><span>03.</span> <span data-i18n="experience.title">Expérience</span></h2>
     <div class="timeline">
       <div class="job">
-        <div class="head"><h3>Société Générale – Développeur Python / DevOps</h3><span class="date">10/2024 – 10/2026</span></div>
-        <p class="ctx">Plateforme interne de gestion prévisionnelle des effectifs et de pilotage budgétaire, utilisée par plusieurs Business Units.</p>
+        <div class="head"><h3>Société Générale – <span data-i18n="role.pyDevops">Développeur Python / DevOps</span></h3><span class="date">10/2024 – 10/2026</span></div>
+        <p class="ctx" data-i18n="exp.sg.ctx">Plateforme interne de gestion prévisionnelle des effectifs et de pilotage budgétaire, utilisée par plusieurs Business Units.</p>
         <ul>
-          <li>Fonctionnalités Django et API REST d'échange avec plusieurs applications internes du groupe.</li>
-          <li>Modèle PostgreSQL : index, optimisation des requêtes, procédures SQL sur les écrans critiques.</li>
-          <li>Traitements batch et tâches planifiées (Celery) de nettoyage et de mise à jour des données.</li>
-          <li>Docker, Jenkins, Harbor, Kubernetes ; support de production et résolution d'incidents.</li>
+          <li data-i18n="exp.sg.li1">Fonctionnalités Django et API REST d'échange avec plusieurs applications internes du groupe.</li>
+          <li data-i18n="exp.sg.li2">Modèle PostgreSQL : index, optimisation des requêtes, procédures SQL sur les écrans critiques.</li>
+          <li data-i18n="exp.sg.li3">Traitements batch et tâches planifiées (Celery) de nettoyage et de mise à jour des données.</li>
+          <li data-i18n="exp.sg.li4">Docker, Jenkins, Harbor, Kubernetes ; support de production et résolution d'incidents.</li>
         </ul>
       </div>
       <div class="job">
-        <div class="head"><h3>SAIPEM – Développeur Backend Python / Référent technique</h3><span class="date">03/2023 – 07/2024</span></div>
-        <p class="ctx">Plateforme de simulation et de suivi des coûts de projets offshore, conçue de zéro, utilisée par plusieurs centaines d'utilisateurs.</p>
+        <div class="head"><h3>SAIPEM – <span data-i18n="role.backendLead">Développeur Backend Python / Référent technique</span></h3><span class="date">03/2023 – 07/2024</span></div>
+        <p class="ctx" data-i18n="exp.saipem.ctx">Plateforme de simulation et de suivi des coûts de projets offshore, conçue de zéro, utilisée par plusieurs centaines d'utilisateurs.</p>
         <ul>
-          <li>Pilotage technique d'une équipe de 5 : architecture, organisation des développements, revues de code.</li>
-          <li>Architecture Django et modèle PostgreSQL ; SSO, habilitations, modules de simulation budgétaire.</li>
-          <li>Intégration de données issues d'autres systèmes d'information ; Azure DevOps, Docker, Azure App Service.</li>
+          <li data-i18n="exp.saipem.li1">Pilotage technique d'une équipe de 5 : architecture, organisation des développements, revues de code.</li>
+          <li data-i18n="exp.saipem.li2">Architecture Django et modèle PostgreSQL ; SSO, habilitations, modules de simulation budgétaire.</li>
+          <li data-i18n="exp.saipem.li3">Intégration de données issues d'autres systèmes d'information ; Azure DevOps, Docker, Azure App Service.</li>
         </ul>
       </div>
       <div class="job">
-        <div class="head"><h3>Saint-Gobain – Développeur Python / DevOps</h3><span class="date">10/2022 – 01/2023</span></div>
-        <p class="ctx">Refonte d'applications industrielles de suivi de la production, de la maintenance et de la qualité.</p>
-        <ul><li>Microservices Flask et API REST, optimisation MySQL, Docker Compose et GitLab CI/CD.</li></ul>
+        <div class="head"><h3>Saint-Gobain – <span data-i18n="role.pyDevops">Développeur Python / DevOps</span></h3><span class="date">10/2022 – 01/2023</span></div>
+        <p class="ctx" data-i18n="exp.stgobain.ctx">Refonte d'applications industrielles de suivi de la production, de la maintenance et de la qualité.</p>
+        <ul><li data-i18n="exp.stgobain.li1">Microservices Flask et API REST, optimisation MySQL, Docker Compose et GitLab CI/CD.</li></ul>
       </div>
       <div class="job">
-        <div class="head"><h3>Flowbird – Ingénieur Développement Python</h3><span class="date">09/2021 – 09/2022</span></div>
-        <p class="ctx">Supervision de véhicules et maintenance préventive pour le transport public.</p>
-        <ul><li>Services Flask et API REST, synchronisation véhicules / systèmes centraux, mise à jour à distance via RPC.</li></ul>
+        <div class="head"><h3>Flowbird – <span data-i18n="role.pyEngineer">Ingénieur Développement Python</span></h3><span class="date">09/2021 – 09/2022</span></div>
+        <p class="ctx" data-i18n="exp.flowbird.ctx">Supervision de véhicules et maintenance préventive pour le transport public.</p>
+        <ul><li data-i18n="exp.flowbird.li1">Services Flask et API REST, synchronisation véhicules / systèmes centraux, mise à jour à distance via RPC.</li></ul>
       </div>
       <div class="job">
-        <div class="head"><h3>Infinity Management – Ingénieur Développement Python</h3><span class="date">07/2020 – 08/2021</span></div>
-        <p class="ctx">Gestion de mandats immobiliers : signature électronique, paiement en ligne, archivage sécurisé.</p>
-        <ul><li>Applications Django, API REST, intégration de Stripe, Yousign et d'un coffre-fort numérique.</li></ul>
+        <div class="head"><h3>Infinity Management – <span data-i18n="role.pyEngineer">Ingénieur Développement Python</span></h3><span class="date">07/2020 – 08/2021</span></div>
+        <p class="ctx" data-i18n="exp.infinity.ctx">Gestion de mandats immobiliers : signature électronique, paiement en ligne, archivage sécurisé.</p>
+        <ul><li data-i18n="exp.infinity.li1">Applications Django, API REST, intégration de Stripe, Yousign et d'un coffre-fort numérique.</li></ul>
       </div>
       <div class="job">
-        <div class="head"><h3>SoftCatalyst – Ingénieur Développement Python</h3><span class="date">07/2019 – 07/2020</span></div>
-        <p class="ctx">Certification de biens immobiliers et génération automatique de rapports d'évaluation.</p>
-        <ul><li>Traitement de gros volumes de données avec Pandas et NumPy ; dashboards et reporting Django.</li></ul>
+        <div class="head"><h3>SoftCatalyst – <span data-i18n="role.pyEngineer">Ingénieur Développement Python</span></h3><span class="date">07/2019 – 07/2020</span></div>
+        <p class="ctx" data-i18n="exp.softcatalyst.ctx">Certification de biens immobiliers et génération automatique de rapports d'évaluation.</p>
+        <ul><li data-i18n="exp.softcatalyst.li1">Traitement de gros volumes de données avec Pandas et NumPy ; dashboards et reporting Django.</li></ul>
       </div>
     </div>
   </div>
@@ -212,18 +218,18 @@
 
 <section id="projets">
   <div class="wrap">
-    <h2><span>04.</span> Projets</h2>
+    <h2><span>04.</span> <span data-i18n="projects.title">Projets</span></h2>
     <div class="grid">
       <div class="card project">
-        <span class="status done">En ligne</span>
-        <h3>Ce site portfolio</h3>
-        <p>Conçu et développé avec des outils d'IA générative, puis relu et ajusté à la main. La méthode (outils, prompts, corrections) est documentée dans le dépôt GitHub.</p>
-        <div class="chips"><span class="chip">HTML/CSS</span><span class="chip">Développement assisté par l'IA</span><span class="chip">GitHub Pages</span></div>
+        <span class="status done" data-i18n="projects.live">En ligne</span>
+        <h3 data-i18n="projects.portfolio.title">Ce site portfolio</h3>
+        <p data-i18n="projects.portfolio.desc">Conçu et développé avec des outils d'IA générative, puis relu et ajusté à la main. La méthode (outils, prompts, corrections) est documentée dans le dépôt GitHub.</p>
+        <div class="chips"><span class="chip">HTML/CSS</span><span class="chip" data-i18n="skills.aiDev">Développement assisté par l'IA</span><span class="chip">GitHub Pages</span></div>
       </div>
       <div class="card project">
-        <span class="status wip">En cours</span>
-        <h3>Assistant IA sur mon parcours</h3>
-        <p>Un assistant qui répond aux questions sur mon expérience à partir de mon CV : RAG avec LangChain, API FastAPI, déploiement conteneurisé et CI/CD.</p>
+        <span class="status wip" data-i18n="projects.wip">En cours</span>
+        <h3 data-i18n="projects.assistant.title">Assistant IA sur mon parcours</h3>
+        <p data-i18n="projects.assistant.desc">Un assistant qui répond aux questions sur mon expérience à partir de mon CV : RAG avec LangChain, API FastAPI, déploiement conteneurisé et CI/CD.</p>
         <div class="chips"><span class="chip">FastAPI</span><span class="chip">LangChain</span><span class="chip">RAG</span><span class="chip">Docker</span></div>
       </div>
     </div>
@@ -232,24 +238,187 @@
 
 <footer id="contact">
   <div class="wrap">
-    <h2><span>05.</span> Contact</h2>
-    <p style="margin-bottom:16px;color:var(--text)">Je recherche un CDI chez un client final ou dans une startup, à Paris / Île-de-France ou en full remote.</p>
+    <h2><span>05.</span> <span data-i18n="contact.title">Contact</span></h2>
+    <p style="margin-bottom:16px;color:var(--text)" data-i18n="contact.text">Je recherche un CDI chez un client final ou dans une startup, à Paris / Île-de-France ou en full remote.</p>
     <div class="contact">
       <a class="btn primary" href="mailto:faiez.abid@outlook.fr">faiez.abid@outlook.fr</a>
       <a class="btn" href="https://linkedin.com/in/mohammed-faiez-abid-409078124" target="_blank" rel="noopener">LinkedIn</a>
       <a class="btn" href="https://github.com/Faiez92" target="_blank" rel="noopener">GitHub</a>
     </div>
-    <p>Diplôme d'ingénieur (Bac+6) – Ingénierie Logicielle &amp; Business Intelligence, IIT (2019) · Anglais courant · © <span id="y"></span> Mohamed Faiez ABID</p>
+    <p><span data-i18n="footer.text">Diplôme d'ingénieur (Bac+6) – Ingénierie Logicielle &amp; Business Intelligence, IIT (2019) · Anglais courant · © </span><span id="y"></span> Mohamed Faiez ABID</p>
   </div>
 </footer>
 
 <script>
   document.getElementById('y').textContent = new Date().getFullYear();
 
+  const translations = {
+    fr: {
+      'meta.title': 'Mohamed Faiez ABID – Ingénieur Python senior · Backend · Data · IA générative',
+      'meta.description': 'Ingénieur Python senior (7 ans) : backend Django/FastAPI, données, industrialisation CI/CD, IA générative (LLM, RAG, agents).',
+      'lang.button': 'EN',
+      'lang.label': 'Passer le site en anglais',
+      'theme.toDark': 'Activer le mode sombre',
+      'theme.toLight': 'Activer le mode clair',
+      'nav.profile': 'Profil',
+      'nav.skills': 'Compétences',
+      'nav.experience': 'Expérience',
+      'nav.projects': 'Projets',
+      'nav.contact': 'Contact',
+      'hero.tag': 'Ouvert à un CDI · Paris / Île-de-France ou full remote',
+      'hero.lead': "Ingénieur Python senior : backend, données et industrialisation. J'apporte la rigueur de la mise en production aux projets d'IA générative (LLM, RAG, agents).",
+      'hero.cta': 'Me contacter',
+      'profile.title': 'Profil',
+      'profile.p1a': 'Ingénieur Python avec ',
+      'profile.p1b': "7 ans d'expérience",
+      'profile.p1c': " dans la conception, le développement et l'industrialisation d'applications métier pour la banque, l'énergie, l'industrie et le transport. Je pars d'un besoin métier pour concevoir l'architecture, développer et mener la solution jusqu'en production : API, intégration de données issues de plusieurs systèmes, tests, CI/CD, Docker et Kubernetes.",
+      'profile.p2': "J'ai été référent technique d'une équipe de 5 développeurs (choix d'architecture, revues de code, validation des livraisons). Je me forme aujourd'hui à l'IA générative et à l'ingénierie des LLM, avec l'objectif d'appliquer cette culture de la production à des projets d'IA appliquée.",
+      'stats.years': '7 ans',
+      'stats.yearsLabel': 'de développement Python',
+      'stats.appsLabel': 'applications métier livrées',
+      'stats.devsLabel': 'développeurs encadrés techniquement',
+      'stats.degreeLabel': "diplôme d'ingénieur",
+      'skills.title': 'Compétences',
+      'skills.data': 'Données',
+      'skills.delivery': 'Industrialisation',
+      'skills.quality': 'Qualité',
+      'skills.genai': 'IA générative',
+      'skills.genaiNote': '(en formation)',
+      'skills.aiDev': "Développement assisté par l'IA",
+      'chip.restApi': 'API REST',
+      'chip.advancedSql': 'SQL avancé',
+      'chip.batch': 'Traitements batch',
+      'chip.integrationTests': "Tests d'intégration",
+      'chip.codeReviews': 'Revues de code',
+      'chip.techDebt': 'Dette technique',
+      'chip.agents': 'Agents',
+      'chip.promptingCode': 'Prompting pour le code',
+      'experience.title': 'Expérience',
+      'role.pyDevops': 'Développeur Python / DevOps',
+      'role.backendLead': 'Développeur Backend Python / Référent technique',
+      'role.pyEngineer': 'Ingénieur Développement Python',
+      'exp.sg.ctx': 'Plateforme interne de gestion prévisionnelle des effectifs et de pilotage budgétaire, utilisée par plusieurs Business Units.',
+      'exp.sg.li1': "Fonctionnalités Django et API REST d'échange avec plusieurs applications internes du groupe.",
+      'exp.sg.li2': 'Modèle PostgreSQL : index, optimisation des requêtes, procédures SQL sur les écrans critiques.',
+      'exp.sg.li3': 'Traitements batch et tâches planifiées (Celery) de nettoyage et de mise à jour des données.',
+      'exp.sg.li4': "Docker, Jenkins, Harbor, Kubernetes ; support de production et résolution d'incidents.",
+      'exp.saipem.ctx': "Plateforme de simulation et de suivi des coûts de projets offshore, conçue de zéro, utilisée par plusieurs centaines d'utilisateurs.",
+      'exp.saipem.li1': "Pilotage technique d'une équipe de 5 : architecture, organisation des développements, revues de code.",
+      'exp.saipem.li2': 'Architecture Django et modèle PostgreSQL ; SSO, habilitations, modules de simulation budgétaire.',
+      'exp.saipem.li3': "Intégration de données issues d'autres systèmes d'information ; Azure DevOps, Docker, Azure App Service.",
+      'exp.stgobain.ctx': "Refonte d'applications industrielles de suivi de la production, de la maintenance et de la qualité.",
+      'exp.stgobain.li1': 'Microservices Flask et API REST, optimisation MySQL, Docker Compose et GitLab CI/CD.',
+      'exp.flowbird.ctx': 'Supervision de véhicules et maintenance préventive pour le transport public.',
+      'exp.flowbird.li1': 'Services Flask et API REST, synchronisation véhicules / systèmes centraux, mise à jour à distance via RPC.',
+      'exp.infinity.ctx': 'Gestion de mandats immobiliers : signature électronique, paiement en ligne, archivage sécurisé.',
+      'exp.infinity.li1': "Applications Django, API REST, intégration de Stripe, Yousign et d'un coffre-fort numérique.",
+      'exp.softcatalyst.ctx': "Certification de biens immobiliers et génération automatique de rapports d'évaluation.",
+      'exp.softcatalyst.li1': 'Traitement de gros volumes de données avec Pandas et NumPy ; dashboards et reporting Django.',
+      'projects.title': 'Projets',
+      'projects.live': 'En ligne',
+      'projects.wip': 'En cours',
+      'projects.portfolio.title': 'Ce site portfolio',
+      'projects.portfolio.desc': "Conçu et développé avec des outils d'IA générative, puis relu et ajusté à la main. La méthode (outils, prompts, corrections) est documentée dans le dépôt GitHub.",
+      'projects.assistant.title': 'Assistant IA sur mon parcours',
+      'projects.assistant.desc': 'Un assistant qui répond aux questions sur mon expérience à partir de mon CV : RAG avec LangChain, API FastAPI, déploiement conteneurisé et CI/CD.',
+      'contact.title': 'Contact',
+      'contact.text': 'Je recherche un CDI chez un client final ou dans une startup, à Paris / Île-de-France ou en full remote.',
+      'footer.text': "Diplôme d'ingénieur (Bac+6) – Ingénierie Logicielle & Business Intelligence, IIT (2019) · Anglais courant · © "
+    },
+    en: {
+      'meta.title': 'Mohamed Faiez ABID – Senior Python Engineer · Backend · Data · Generative AI',
+      'meta.description': 'Senior Python engineer (7 years): Django/FastAPI backend, data, CI/CD and production delivery, generative AI (LLMs, RAG, agents).',
+      'lang.button': 'FR',
+      'lang.label': 'Switch the site to French',
+      'theme.toDark': 'Switch to dark mode',
+      'theme.toLight': 'Switch to light mode',
+      'nav.profile': 'Profile',
+      'nav.skills': 'Skills',
+      'nav.experience': 'Experience',
+      'nav.projects': 'Projects',
+      'nav.contact': 'Contact',
+      'hero.tag': 'Open to a permanent role · Paris / Île-de-France or fully remote',
+      'hero.lead': 'Senior Python engineer: backend, data and production delivery. I bring production-grade rigour to generative AI projects (LLMs, RAG, agents).',
+      'hero.cta': 'Get in touch',
+      'profile.title': 'Profile',
+      'profile.p1a': 'Python engineer with ',
+      'profile.p1b': '7 years of experience',
+      'profile.p1c': ' designing, building and industrialising business applications for banking, energy, manufacturing and transport. I start from a business need, design the architecture, build the solution and take it all the way to production: APIs, integration of data from multiple systems, testing, CI/CD, Docker and Kubernetes.',
+      'profile.p2': 'I was the technical lead of a team of 5 developers (architecture decisions, code reviews, release sign-off). I am currently training in generative AI and LLM engineering, with the aim of bringing this production mindset to applied AI projects.',
+      'stats.years': '7 years',
+      'stats.yearsLabel': 'of Python development',
+      'stats.appsLabel': 'business applications delivered',
+      'stats.devsLabel': 'developers led technically',
+      'stats.degreeLabel': 'Engineering degree (6 years of higher education)',
+      'skills.title': 'Skills',
+      'skills.data': 'Data',
+      'skills.delivery': 'DevOps & delivery',
+      'skills.quality': 'Quality',
+      'skills.genai': 'Generative AI',
+      'skills.genaiNote': '(in training)',
+      'skills.aiDev': 'AI-assisted development',
+      'chip.restApi': 'REST APIs',
+      'chip.advancedSql': 'Advanced SQL',
+      'chip.batch': 'Batch processing',
+      'chip.integrationTests': 'Integration testing',
+      'chip.codeReviews': 'Code reviews',
+      'chip.techDebt': 'Technical debt',
+      'chip.agents': 'Agents',
+      'chip.promptingCode': 'Prompting for code',
+      'experience.title': 'Experience',
+      'role.pyDevops': 'Python / DevOps Developer',
+      'role.backendLead': 'Backend Python Developer / Technical Lead',
+      'role.pyEngineer': 'Python Software Engineer',
+      'exp.sg.ctx': 'Internal workforce planning and budget management platform used by several Business Units.',
+      'exp.sg.li1': 'Django features and REST APIs for data exchange with several internal group applications.',
+      'exp.sg.li2': 'PostgreSQL data model: indexing, query optimisation and SQL procedures for critical screens.',
+      'exp.sg.li3': 'Batch processing and scheduled tasks (Celery) for data cleansing and updates.',
+      'exp.sg.li4': 'Docker, Jenkins, Harbor, Kubernetes; production support and incident resolution.',
+      'exp.saipem.ctx': 'Cost simulation and tracking platform for offshore projects, built from scratch and used by several hundred users.',
+      'exp.saipem.li1': 'Technical leadership of a team of 5: architecture, development planning, code reviews.',
+      'exp.saipem.li2': 'Django architecture and PostgreSQL data model; SSO, access control and budget simulation modules.',
+      'exp.saipem.li3': 'Integration of data from other information systems; Azure DevOps, Docker, Azure App Service.',
+      'exp.stgobain.ctx': 'Redesign of industrial applications for production, maintenance and quality monitoring.',
+      'exp.stgobain.li1': 'Flask microservices and REST APIs, MySQL optimisation, Docker Compose and GitLab CI/CD.',
+      'exp.flowbird.ctx': 'Vehicle monitoring and preventive maintenance for public transport.',
+      'exp.flowbird.li1': 'Flask services and REST APIs, synchronisation between vehicles and central systems, remote updates via RPC.',
+      'exp.infinity.ctx': 'Real estate mandate management: e-signature, online payment and secure archiving.',
+      'exp.infinity.li1': 'Django applications and REST APIs; integration of Stripe, Yousign and a digital vault.',
+      'exp.softcatalyst.ctx': 'Real estate certification and automated generation of valuation reports.',
+      'exp.softcatalyst.li1': 'Large-scale data processing with Pandas and NumPy; Django dashboards and reporting.',
+      'projects.title': 'Projects',
+      'projects.live': 'Live',
+      'projects.wip': 'In progress',
+      'projects.portfolio.title': 'This portfolio website',
+      'projects.portfolio.desc': 'Designed and built with generative AI tools, then reviewed and refined by hand. The method (tools, prompts, corrections) is documented in the GitHub repository.',
+      'projects.assistant.title': 'AI assistant about my career',
+      'projects.assistant.desc': 'An assistant that answers questions about my experience based on my résumé: RAG with LangChain, a FastAPI API, containerised deployment and CI/CD.',
+      'contact.title': 'Contact',
+      'contact.text': 'I am looking for a permanent role with an end client or a startup, in Paris / Île-de-France or fully remote.',
+      'footer.text': 'Engineering degree (Bac+6) – Software Engineering & Business Intelligence, IIT (2019) · Fluent English · © '
+    }
+  };
+
   const root = document.documentElement;
   const themeToggle = document.getElementById('theme-toggle');
   const sunIcon = document.getElementById('sun-icon');
   const moonIcon = document.getElementById('moon-icon');
+  const langToggle = document.getElementById('lang-toggle');
+  const metaDescription = document.querySelector('meta[name="description"]');
+
+  function detectLanguage() {
+    const browserLang = (navigator.languages && navigator.languages[0]) || navigator.language || '';
+    return browserLang.toLowerCase().startsWith('fr') ? 'fr' : 'en';
+  }
+
+  let currentLang = 'fr';
+  try {
+    const savedLang = localStorage.getItem('lang');
+    currentLang = (savedLang === 'fr' || savedLang === 'en') ? savedLang : detectLanguage();
+  } catch (error) {
+    console.warn('Impossible de lire la langue enregistrée.', error);
+    currentLang = detectLanguage();
+  }
 
   try {
     const savedTheme = localStorage.getItem('theme');
@@ -262,8 +431,34 @@
     const theme = root.dataset.theme || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
     sunIcon.hidden = theme !== 'light';
     moonIcon.hidden = theme !== 'dark';
-    themeToggle.setAttribute('aria-label', theme === 'light' ? 'Activer le mode sombre' : 'Activer le mode clair');
+    const t = translations[currentLang];
+    themeToggle.setAttribute('aria-label', theme === 'light' ? t['theme.toDark'] : t['theme.toLight']);
   }
+
+  function applyLanguage(lang) {
+    const t = translations[lang];
+    currentLang = lang;
+    root.lang = lang;
+    document.title = t['meta.title'];
+    if (metaDescription) metaDescription.setAttribute('content', t['meta.description']);
+    document.querySelectorAll('[data-i18n]').forEach((el) => {
+      const value = t[el.dataset.i18n];
+      if (value !== undefined) el.textContent = value;
+    });
+    langToggle.textContent = t['lang.button'];
+    langToggle.setAttribute('aria-label', t['lang.label']);
+    updateThemeButton();
+  }
+
+  langToggle.addEventListener('click', () => {
+    const nextLang = currentLang === 'fr' ? 'en' : 'fr';
+    applyLanguage(nextLang);
+    try {
+      localStorage.setItem('lang', nextLang);
+    } catch (error) {
+      console.warn("Impossible d'enregistrer la langue.", error);
+    }
+  });
 
   themeToggle.addEventListener('click', () => {
     const currentTheme = root.dataset.theme || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
@@ -277,7 +472,7 @@
     }
   });
 
-  updateThemeButton();
+  applyLanguage(currentLang);
 </script>
 </body>
 </html>

@@ -11,8 +11,12 @@
     --accent: #4fb3ff; --accent2: #7ee0b8; --line: #2a3a4c;
   }
   @media (prefers-color-scheme: light) {
-    :root { --bg: #f7f9fb; --bg2: #eef3f7; --card: #ffffff; --text: #14202b; --muted: #5a6b7b;
+    :root:not([data-theme]) { --bg: #f7f9fb; --bg2: #eef3f7; --card: #ffffff; --text: #14202b; --muted: #5a6b7b;
             --accent: #1f6fd1; --accent2: #128a63; --line: #dbe3ea; }
+  }
+  :root[data-theme="light"] {
+    --bg: #f7f9fb; --bg2: #eef3f7; --card: #ffffff; --text: #14202b; --muted: #5a6b7b;
+    --accent: #1f6fd1; --accent2: #128a63; --line: #dbe3ea;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
@@ -29,6 +33,10 @@
   nav ul { display: flex; gap: 22px; list-style: none; font-size: 15px; }
   nav ul a { color: var(--muted); }
   nav ul a:hover { color: var(--text); text-decoration: none; }
+  .theme-toggle { display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid var(--line);
+                  border-radius: 10px; background: var(--bg2); color: var(--text); cursor: pointer; }
+  .theme-toggle svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8;
+                      stroke-linecap: round; stroke-linejoin: round; }
 
   header.hero { padding: 96px 0 72px; }
   .tag { display: inline-block; font-size: 13px; letter-spacing: .04em; color: var(--accent2);
@@ -90,6 +98,10 @@
       <li><a href="#projets">Projets</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Basculer le thème">
+      <svg id="sun-icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg>
+      <svg id="moon-icon" aria-hidden="true" viewBox="0 0 24 24" hidden><path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"></path></svg>
+    </button>
   </div>
 </nav>
 
@@ -231,6 +243,41 @@
   </div>
 </footer>
 
-<script>document.getElementById('y').textContent = new Date().getFullYear();</script>
+<script>
+  document.getElementById('y').textContent = new Date().getFullYear();
+
+  const root = document.documentElement;
+  const themeToggle = document.getElementById('theme-toggle');
+  const sunIcon = document.getElementById('sun-icon');
+  const moonIcon = document.getElementById('moon-icon');
+
+  try {
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme === 'light' || savedTheme === 'dark') root.dataset.theme = savedTheme;
+  } catch (error) {
+    console.warn('Impossible de lire le thème enregistré.', error);
+  }
+
+  function updateThemeButton() {
+    const theme = root.dataset.theme || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+    sunIcon.hidden = theme !== 'light';
+    moonIcon.hidden = theme !== 'dark';
+    themeToggle.setAttribute('aria-label', theme === 'light' ? 'Activer le mode sombre' : 'Activer le mode clair');
+  }
+
+  themeToggle.addEventListener('click', () => {
+    const currentTheme = root.dataset.theme || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+    const nextTheme = currentTheme === 'light' ? 'dark' : 'light';
+    root.dataset.theme = nextTheme;
+    updateThemeButton();
+    try {
+      localStorage.setItem('theme', nextTheme);
+    } catch (error) {
+      console.warn("Impossible d'enregistrer le thème.", error);
+    }
+  });
+
+  updateThemeButton();
+</script>
 </body>
 </html>

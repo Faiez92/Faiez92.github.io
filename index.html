@@ -88,6 +88,73 @@
   .contact { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 20px; }
 
   @media (max-width: 640px) { nav ul { display: none; } header.hero { padding: 64px 0 48px; } }
+
+  /* AI assistant chat widget */
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden;
+             clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+  .chat-launcher { position: fixed; right: 20px; bottom: 20px; z-index: 30; display: flex; align-items: center; gap: 8px;
+                   padding: 12px 18px; border: 1px solid var(--accent); border-radius: 999px; background: var(--accent);
+                   color: #fff; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer;
+                   box-shadow: 0 6px 24px rgba(0, 0, 0, .25); }
+  .chat-launcher:hover { filter: brightness(1.08); }
+  .chat-launcher svg, .chat-close svg, .chat-send svg { width: 20px; height: 20px; flex-shrink: 0; fill: none; stroke: currentColor;
+                   stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .chat-launcher:focus-visible, .chat-panel :focus-visible { outline: 2px solid var(--accent2); outline-offset: 2px; }
+  .chat-panel { position: fixed; right: 20px; bottom: 84px; z-index: 30; display: flex; flex-direction: column;
+                width: min(380px, calc(100vw - 32px)); height: min(560px, calc(100vh - 120px)); height: min(560px, calc(100dvh - 120px));
+                background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+                box-shadow: 0 12px 40px rgba(0, 0, 0, .3); overflow: hidden; }
+  .chat-panel[hidden] { display: none; }
+  .chat-header { display: flex; justify-content: space-between; align-items: center; gap: 12px;
+                 padding: 10px 12px 10px 16px; border-bottom: 1px solid var(--line); background: var(--bg2); }
+  .chat-header h2 { font-size: 15px; margin: 0; letter-spacing: 0; }
+  .chat-close { display: grid; place-items: center; width: 32px; height: 32px; border: 1px solid var(--line);
+                border-radius: 8px; background: var(--card); color: var(--text); cursor: pointer; }
+  .chat-close svg { width: 16px; height: 16px; }
+  .chat-log { flex: 1; overflow-y: auto; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
+  .chat-intro { font-size: 14px; color: var(--muted); }
+  .chat-examples { display: flex; flex-direction: column; gap: 6px; }
+  .chat-example { text-align: left; font: inherit; font-size: 13px; padding: 7px 11px; border: 1px solid var(--line);
+                  border-radius: 10px; background: var(--bg2); color: var(--text); cursor: pointer; }
+  .chat-example:hover:not(:disabled) { border-color: var(--accent); }
+  .chat-example:disabled { opacity: .6; cursor: default; }
+  .chat-msg { max-width: 88%; padding: 9px 12px; border-radius: 12px; font-size: 14px; line-height: 1.5;
+              white-space: pre-wrap; overflow-wrap: anywhere; }
+  .chat-msg.user { align-self: flex-end; background: var(--accent); color: #fff; border-bottom-right-radius: 4px; }
+  .chat-msg.bot { align-self: flex-start; background: var(--bg2); border: 1px solid var(--line); border-bottom-left-radius: 4px; }
+  .chat-msg.error { border-color: #e0a84f; }
+  .chat-sources { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 8px;
+                  font-size: 12px; color: var(--muted); white-space: normal; }
+  .chat-sources .chip { font-size: 12px; padding: 1px 9px; color: var(--text); }
+  .chat-typing { display: flex; align-items: center; gap: 8px; color: var(--muted); }
+  .chat-dots { display: inline-flex; gap: 4px; }
+  .chat-dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--muted); animation: chat-blink 1.2s infinite ease-in-out; }
+  .chat-dots i:nth-child(2) { animation-delay: .2s; }
+  .chat-dots i:nth-child(3) { animation-delay: .4s; }
+  @keyframes chat-blink { 0%, 80%, 100% { opacity: .25; } 40% { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .chat-dots i { animation: none; opacity: .6; } }
+  .chat-form { display: flex; flex-direction: column; gap: 6px; padding: 10px 12px 8px; border-top: 1px solid var(--line); }
+  .chat-input-row { display: flex; align-items: flex-end; gap: 8px; }
+  .chat-form textarea { flex: 1; min-height: 40px; max-height: 120px; resize: none; padding: 8px 10px; font: inherit;
+                        font-size: 14px; line-height: 1.4; color: var(--text); background: var(--bg);
+                        border: 1px solid var(--line); border-radius: 10px; }
+  .chat-send { display: grid; place-items: center; flex-shrink: 0; width: 40px; height: 40px; border: 1px solid var(--accent);
+               border-radius: 10px; background: var(--accent); color: #fff; cursor: pointer; }
+  .chat-send:disabled { opacity: .5; cursor: default; }
+  .chat-meta { display: flex; justify-content: space-between; gap: 8px; font-size: 11px; color: var(--muted); }
+  .chat-counter { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .chat-counter.limit { color: #e0a84f; }
+  @media (max-width: 640px) {
+    .chat-launcher { right: 12px; bottom: 12px; }
+    .chat-panel { left: 8px; right: 8px; bottom: 72px; width: auto;
+                  height: min(600px, calc(100vh - 88px)); height: min(600px, calc(100dvh - 88px)); }
+    .chat-form textarea { font-size: 16px; }
+  }
+  @media (max-width: 480px) {
+    .chat-launcher { padding: 12px; }
+    .chat-launcher-text { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden;
+                          clip: rect(0, 0, 0, 0); white-space: nowrap; }
+  }
 </style>
 </head>
 <body>
@@ -250,7 +317,46 @@
   </div>
 </footer>
 
+<button class="chat-launcher" id="chat-launcher" type="button" aria-expanded="false" aria-controls="chat-panel">
+  <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12Z"></path></svg>
+  <span class="chat-launcher-text" data-i18n="chat.launcher">Posez une question sur mon parcours</span>
+</button>
+
+<div class="chat-panel" id="chat-panel" role="dialog" aria-modal="false" aria-labelledby="chat-title" hidden>
+  <div class="chat-header">
+    <h2 id="chat-title" data-i18n="chat.title">Assistant IA</h2>
+    <button class="chat-close" id="chat-close" type="button" aria-label="Fermer l'assistant" data-i18n-aria="chat.close">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"></path></svg>
+    </button>
+  </div>
+  <div class="chat-log" id="chat-log" role="log" aria-live="polite">
+    <p class="chat-intro" data-i18n="chat.intro">Posez une question sur mon expérience, mes compétences ou ma disponibilité.</p>
+    <div class="chat-examples" role="group" aria-label="Exemples de questions" data-i18n-aria="chat.examplesLabel">
+      <button class="chat-example" type="button" data-i18n="chat.example1">Quelle est votre expérience en encadrement d'équipe ?</button>
+      <button class="chat-example" type="button" data-i18n="chat.example2">Quand êtes-vous disponible, et pour quel type de poste ?</button>
+      <button class="chat-example" type="button" data-i18n="chat.example3">Quelle est votre stack technique ?</button>
+    </div>
+  </div>
+  <form class="chat-form" id="chat-form" novalidate>
+    <label class="sr-only" for="chat-input" data-i18n="chat.inputLabel">Votre question</label>
+    <div class="chat-input-row">
+      <textarea id="chat-input" rows="2" maxlength="500" placeholder="Votre question…" data-i18n-placeholder="chat.placeholder"
+                aria-describedby="chat-counter chat-hint"></textarea>
+      <button class="chat-send" id="chat-send" type="submit" aria-label="Envoyer la question" data-i18n-aria="chat.send" disabled>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+      </button>
+    </div>
+    <div class="chat-meta">
+      <span data-i18n="chat.note">Réponses générées par IA à partir de mon profil</span>
+      <span class="chat-counter" id="chat-counter">0/500</span>
+    </div>
+    <span class="sr-only" id="chat-hint" data-i18n="chat.hint">Entrée pour envoyer, Maj+Entrée pour aller à la ligne. 500 caractères maximum.</span>
+  </form>
+</div>
+
 <script>
+  const API_URL = "https://YOUR-SERVICE.europe-west9.run.app";
+
   document.getElementById('y').textContent = new Date().getFullYear();
 
   const translations = {
@@ -324,7 +430,26 @@
       'projects.assistant.desc': 'Un assistant qui répond aux questions sur mon expérience à partir de mon CV : RAG avec LangChain, API FastAPI, déploiement conteneurisé et CI/CD.',
       'contact.title': 'Contact',
       'contact.text': 'Je recherche un CDI chez un client final ou dans une startup, à Paris / Île-de-France ou en full remote.',
-      'footer.text': "Diplôme d'ingénieur (Bac+6) – Ingénierie Logicielle & Business Intelligence, IIT (2019) · Anglais courant · © "
+      'footer.text': "Diplôme d'ingénieur (Bac+6) – Ingénierie Logicielle & Business Intelligence, IIT (2019) · Anglais courant · © ",
+      'chat.launcher': 'Posez une question sur mon parcours',
+      'chat.title': 'Assistant IA',
+      'chat.close': "Fermer l'assistant",
+      'chat.intro': 'Posez une question sur mon expérience, mes compétences ou ma disponibilité.',
+      'chat.examplesLabel': 'Exemples de questions',
+      'chat.example1': "Quelle est votre expérience en encadrement d'équipe ?",
+      'chat.example2': 'Quand êtes-vous disponible, et pour quel type de poste ?',
+      'chat.example3': 'Quelle est votre stack technique ?',
+      'chat.inputLabel': 'Votre question',
+      'chat.placeholder': 'Votre question…',
+      'chat.send': 'Envoyer la question',
+      'chat.note': 'Réponses générées par IA à partir de mon profil',
+      'chat.hint': 'Entrée pour envoyer, Maj+Entrée pour aller à la ligne. 500 caractères maximum.',
+      'chat.thinking': "L'assistant réfléchit…",
+      'chat.waking': 'L’assistant se réveille…',
+      'chat.sources': 'Sources :',
+      'chat.busyError': "L'assistant est très sollicité pour le moment. Réessayez dans quelques instants.",
+      'chat.genericError': 'Désolé, une erreur est survenue. Réessayez dans quelques instants.',
+      'chat.networkError': "Impossible de joindre l'assistant pour le moment. Vous pouvez me contacter directement : "
     },
     en: {
       'meta.title': 'Mohamed Faiez ABID – Senior Python Engineer · Backend · Data · Generative AI',
@@ -396,7 +521,26 @@
       'projects.assistant.desc': 'An assistant that answers questions about my experience based on my résumé: RAG with LangChain, a FastAPI API, containerised deployment and CI/CD.',
       'contact.title': 'Contact',
       'contact.text': 'I am looking for a permanent role with an end client or a startup, in Paris / Île-de-France or fully remote.',
-      'footer.text': 'Engineering degree (Bac+6) – Software Engineering & Business Intelligence, IIT (2019) · Fluent English · © '
+      'footer.text': 'Engineering degree (Bac+6) – Software Engineering & Business Intelligence, IIT (2019) · Fluent English · © ',
+      'chat.launcher': 'Ask about my background',
+      'chat.title': 'AI assistant',
+      'chat.close': 'Close the assistant',
+      'chat.intro': 'Ask a question about my experience, skills or availability.',
+      'chat.examplesLabel': 'Example questions',
+      'chat.example1': 'What is your experience leading a team?',
+      'chat.example2': 'When are you available, and for what kind of role?',
+      'chat.example3': 'What is your tech stack?',
+      'chat.inputLabel': 'Your question',
+      'chat.placeholder': 'Your question…',
+      'chat.send': 'Send question',
+      'chat.note': 'AI-generated answers based on my profile',
+      'chat.hint': 'Press Enter to send, Shift+Enter for a new line. 500 characters maximum.',
+      'chat.thinking': 'The assistant is thinking…',
+      'chat.waking': 'Waking up the assistant…',
+      'chat.sources': 'Sources:',
+      'chat.busyError': 'The assistant is busy right now. Please try again in a moment.',
+      'chat.genericError': 'Sorry, something went wrong. Please try again in a moment.',
+      'chat.networkError': "The assistant can't be reached right now. You can contact me directly at "
     }
   };
 
@@ -446,6 +590,14 @@
       const value = t[el.dataset.i18n];
       if (value !== undefined) el.textContent = value;
     });
+    document.querySelectorAll('[data-i18n-aria]').forEach((el) => {
+      const value = t[el.dataset.i18nAria];
+      if (value !== undefined) el.setAttribute('aria-label', value);
+    });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+      const value = t[el.dataset.i18nPlaceholder];
+      if (value !== undefined) el.setAttribute('placeholder', value);
+    });
     langToggle.textContent = t['lang.button'];
     langToggle.setAttribute('aria-label', t['lang.label']);
     updateThemeButton();
@@ -473,6 +625,185 @@
     }
   });
 
+  // AI assistant chat widget. All API text is rendered with textContent, never innerHTML.
+  const CHAT_MAX_LENGTH = 500;
+  const CHAT_WAKE_DELAY_MS = 3000;
+  const CHAT_TIMEOUT_MS = 60000;
+  const CONTACT_EMAIL = 'faiez.abid@outlook.fr';
+  const chatLauncher = document.getElementById('chat-launcher');
+  const chatPanel = document.getElementById('chat-panel');
+  const chatClose = document.getElementById('chat-close');
+  const chatLog = document.getElementById('chat-log');
+  const chatForm = document.getElementById('chat-form');
+  const chatInput = document.getElementById('chat-input');
+  const chatSend = document.getElementById('chat-send');
+  const chatCounter = document.getElementById('chat-counter');
+  const chatExamples = document.querySelectorAll('.chat-example');
+  let chatBusy = false;
+
+  function openChat() {
+    chatPanel.hidden = false;
+    chatLauncher.setAttribute('aria-expanded', 'true');
+    chatInput.focus();
+  }
+
+  function closeChat() {
+    chatPanel.hidden = true;
+    chatLauncher.setAttribute('aria-expanded', 'false');
+    chatLauncher.focus();
+  }
+
+  function updateChatControls() {
+    const length = chatInput.value.length;
+    chatCounter.textContent = `${length}/${CHAT_MAX_LENGTH}`;
+    chatCounter.classList.toggle('limit', length >= CHAT_MAX_LENGTH);
+    chatSend.disabled = chatBusy || chatInput.value.trim() === '';
+    chatExamples.forEach((button) => { button.disabled = chatBusy; });
+  }
+
+  function scrollChatToEnd() {
+    chatLog.scrollTop = chatLog.scrollHeight;
+  }
+
+  function addChatMessage(kind, text) {
+    const message = document.createElement('div');
+    message.className = `chat-msg ${kind}`;
+    message.textContent = text;
+    chatLog.appendChild(message);
+    scrollChatToEnd();
+    return message;
+  }
+
+  function sourceNames(sources) {
+    if (!Array.isArray(sources)) return [];
+    const names = sources
+      .map((source) => (typeof source === 'string' ? source : source && (source.section || source.title || source.name)))
+      .filter((name) => typeof name === 'string' && name.trim() !== '')
+      .map((name) => name.trim());
+    return [...new Set(names)];
+  }
+
+  function addChatSources(message, sources) {
+    const names = sourceNames(sources);
+    if (names.length === 0) return;
+    const container = document.createElement('div');
+    container.className = 'chat-sources';
+    const label = document.createElement('span');
+    label.textContent = translations[currentLang]['chat.sources'];
+    container.appendChild(label);
+    names.forEach((name) => {
+      const chip = document.createElement('span');
+      chip.className = 'chip';
+      chip.textContent = name;
+      container.appendChild(chip);
+    });
+    message.appendChild(container);
+    scrollChatToEnd();
+  }
+
+  function addTypingIndicator() {
+    const message = document.createElement('div');
+    message.className = 'chat-msg bot chat-typing';
+    const dots = document.createElement('span');
+    dots.className = 'chat-dots';
+    dots.setAttribute('aria-hidden', 'true');
+    for (let i = 0; i < 3; i += 1) dots.appendChild(document.createElement('i'));
+    const label = document.createElement('span');
+    label.dataset.i18n = 'chat.thinking';
+    label.textContent = translations[currentLang]['chat.thinking'];
+    message.append(dots, label);
+    chatLog.appendChild(message);
+    scrollChatToEnd();
+    return { message, label };
+  }
+
+  function addNetworkError() {
+    const message = addChatMessage('bot error', translations[currentLang]['chat.networkError']);
+    const link = document.createElement('a');
+    link.href = `mailto:${CONTACT_EMAIL}`;
+    link.textContent = CONTACT_EMAIL;
+    message.append(link, '.');
+    scrollChatToEnd();
+  }
+
+  async function askAssistant(rawQuestion) {
+    const question = rawQuestion.trim().slice(0, CHAT_MAX_LENGTH);
+    if (!question || chatBusy) return;
+
+    chatBusy = true;
+    chatInput.value = '';
+    updateChatControls();
+    addChatMessage('user', question);
+
+    const typing = addTypingIndicator();
+    const wakeTimer = setTimeout(() => {
+      typing.label.dataset.i18n = 'chat.waking';
+      typing.label.textContent = translations[currentLang]['chat.waking'];
+    }, CHAT_WAKE_DELAY_MS);
+    const controller = new AbortController();
+    const abortTimer = setTimeout(() => controller.abort(), CHAT_TIMEOUT_MS);
+
+    try {
+      const response = await fetch(`${API_URL}/ask`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ question }),
+        signal: controller.signal
+      });
+      let data = null;
+      try {
+        data = await response.json();
+      } catch (error) {
+        data = null;
+      }
+      typing.message.remove();
+
+      const t = translations[currentLang];
+      if (response.ok && data && typeof data.answer === 'string' && data.answer.trim() !== '') {
+        const message = addChatMessage('bot', data.answer);
+        addChatSources(message, data.sources);
+      } else if (response.status === 429 || response.status === 503) {
+        const detail = data && typeof data.detail === 'string' && data.detail.trim() !== '' ? data.detail : t['chat.busyError'];
+        addChatMessage('bot error', detail);
+      } else {
+        addChatMessage('bot error', t['chat.genericError']);
+      }
+    } catch (error) {
+      typing.message.remove();
+      addNetworkError();
+    } finally {
+      clearTimeout(wakeTimer);
+      clearTimeout(abortTimer);
+      chatBusy = false;
+      updateChatControls();
+      if (!chatPanel.hidden) chatInput.focus();
+    }
+  }
+
+  chatLauncher.addEventListener('click', () => {
+    if (chatPanel.hidden) openChat();
+    else closeChat();
+  });
+  chatClose.addEventListener('click', closeChat);
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && !chatPanel.hidden) closeChat();
+  });
+  chatInput.addEventListener('input', updateChatControls);
+  chatInput.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter' && !event.shiftKey && !event.isComposing) {
+      event.preventDefault();
+      askAssistant(chatInput.value);
+    }
+  });
+  chatForm.addEventListener('submit', (event) => {
+    event.preventDefault();
+    askAssistant(chatInput.value);
+  });
+  chatExamples.forEach((button) => {
+    button.addEventListener('click', () => askAssistant(button.textContent));
+  });
+
+  updateChatControls();
   applyLanguage(currentLang);
 </script>
 </body>

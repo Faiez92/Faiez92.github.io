@@ -38,6 +38,7 @@
                   border-radius: 10px; background: var(--bg2); color: var(--text); cursor: pointer; }
   .theme-toggle svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8;
                       stroke-linecap: round; stroke-linejoin: round; }
+  .theme-toggle svg[hidden] { display: none; }
   .lang-toggle { font: inherit; font-size: 13px; font-weight: 700; letter-spacing: .04em; }
 
   header.hero { padding: 96px 0 72px; }
@@ -429,8 +430,8 @@
 
   function updateThemeButton() {
     const theme = root.dataset.theme || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
-    sunIcon.hidden = theme !== 'light';
-    moonIcon.hidden = theme !== 'dark';
+    sunIcon.toggleAttribute('hidden', theme !== 'light');
+    moonIcon.toggleAttribute('hidden', theme !== 'dark');
     const t = translations[currentLang];
     themeToggle.setAttribute('aria-label', theme === 'light' ? t['theme.toDark'] : t['theme.toLight']);
   }

@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mohamed Faiez ABID – Ingénieur Python senior · Backend · Data · IA générative</title>
-<meta name="description" content="Ingénieur Python senior (7 ans) : backend Django/FastAPI, données, industrialisation CI/CD, IA générative (LLM, RAG, agents).">
+<title>Mohamed Faiez ABID – Ingénieur Python senior · IA générative &amp; agentique · Développement assisté par l'IA</title>
+<meta name="description" content="Ingénieur Python senior (7 ans) : backend Python et API REST, IA générative et agentique (assistant RAG en production), développement assisté par l'IA.">
 <style>
   :root {
     --bg: #0f1720; --bg2: #16212d; --card: #1b2836; --text: #e6edf3; --muted: #9fb0c0;
@@ -83,6 +83,9 @@
   .status { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; }
   .status.done { color: var(--accent2); }
   .status.wip { color: #e0a84f; }
+  .project ul { padding-left: 18px; }
+  .project li { margin-bottom: 4px; }
+  button.btn { background: transparent; font: inherit; font-weight: 600; font-size: 15px; cursor: pointer; }
 
   footer { padding: 48px 0 60px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
   .contact { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 20px; }
@@ -183,7 +186,7 @@
   <div class="wrap">
     <span class="tag" data-i18n="hero.tag">Ouvert à un CDI · Paris / Île-de-France ou full remote</span>
     <h1>Mohamed Faiez ABID</h1>
-    <p class="lead" data-i18n="hero.lead">Ingénieur Python senior : backend, données et industrialisation. J'apporte la rigueur de la mise en production aux projets d'IA générative (LLM, RAG, agents).</p>
+    <p class="lead" data-i18n="hero.lead">Ingénieur Python senior · IA générative &amp; agentique · Développement assisté par l'IA</p>
     <div class="btns">
       <a class="btn primary" href="#contact" data-i18n="hero.cta">Me contacter</a>
       <a class="btn" href="https://github.com/Faiez92" target="_blank" rel="noopener">GitHub</a>
@@ -195,13 +198,13 @@
 <section id="apropos">
   <div class="wrap">
     <h2><span>01.</span> <span data-i18n="profile.title">Profil</span></h2>
-    <p><span data-i18n="profile.p1a">Ingénieur Python avec </span><b data-i18n="profile.p1b">7 ans d'expérience</b><span data-i18n="profile.p1c"> dans la conception, le développement et l'industrialisation d'applications métier pour la banque, l'énergie, l'industrie et le transport. Je pars d'un besoin métier pour concevoir l'architecture, développer et mener la solution jusqu'en production : API, intégration de données issues de plusieurs systèmes, tests, CI/CD, Docker et Kubernetes.</span></p>
-    <p style="margin-top:12px" data-i18n="profile.p2">J'ai été référent technique d'une équipe de 5 développeurs (choix d'architecture, revues de code, validation des livraisons). Je me forme aujourd'hui à l'IA générative et à l'ingénierie des LLM, avec l'objectif d'appliquer cette culture de la production à des projets d'IA appliquée.</p>
+    <p><span data-i18n="profile.p1a">Ingénieur Python senior avec </span><b data-i18n="profile.p1b">7 ans d'expérience</b><span data-i18n="profile.p1c"> sur des applications métier en environnement grand compte (banque, énergie, industrie, transport). Expertise Python backend et API REST, de la conception à la mise en production : tests, CI/CD, Docker, Kubernetes.</span></p>
+    <p style="margin-top:12px" data-i18n="profile.p2">J'ai mis en production un assistant RAG (Mistral, FastAPI, Cloud Run) et je pratique le développement assisté par l'IA (GitHub Copilot en mode Agent, Claude Code). Je me forme aujourd'hui aux systèmes agentiques (LangGraph, systèmes multi-agents, MCP). J'ai été référent technique d'une équipe de 5 développeurs et je mène une veille technologique active sur l'IA générative.</p>
     <div class="stats">
       <div class="stat"><b data-i18n="stats.years">7 ans</b><span data-i18n="stats.yearsLabel">de développement Python</span></div>
-      <div class="stat"><b>6</b><span data-i18n="stats.appsLabel">applications métier livrées</span></div>
       <div class="stat"><b>5</b><span data-i18n="stats.devsLabel">développeurs encadrés techniquement</span></div>
-      <div class="stat"><b>Bac+6</b><span data-i18n="stats.degreeLabel">diplôme d'ingénieur</span></div>
+      <div class="stat"><b>10&nbsp;s → 1&nbsp;s</b><span data-i18n="stats.sqlLabel">temps de chargement SQL sur les écrans critiques</span></div>
+      <div class="stat"><b>RAG</b><span data-i18n="stats.ragLabel">assistant IA en production</span></div>
     </div>
   </div>
 </section>
@@ -210,28 +213,31 @@
   <div class="wrap">
     <h2><span>02.</span> <span data-i18n="skills.title">Compétences</span></h2>
     <div class="grid">
-      <div class="card"><h3>Backend</h3><div class="chips">
-        <span class="chip">Python</span><span class="chip">Django</span><span class="chip">Django REST Framework</span>
-        <span class="chip">FastAPI</span><span class="chip">Flask</span><span class="chip" data-i18n="chip.restApi">API REST</span><span class="chip">Celery</span>
+      <div class="card"><h3 data-i18n="skills.genai">IA générative &amp; agentique</h3><div class="chips">
+        <span class="chip">LLM (Mistral)</span><span class="chip">RAG</span><span class="chip">Embeddings</span><span class="chip">ChromaDB</span><span class="chip" data-i18n="chip.evalGuardrails">Évaluation et garde-fous</span>
+        <span class="chip wip">LangChain</span><span class="chip wip">LangGraph</span><span class="chip wip" data-i18n="chip.multiAgent">Systèmes multi-agents</span><span class="chip wip">MCP</span>
+      </div><p style="color:var(--muted);font-size:13px;margin-top:10px" data-i18n="skills.wipLegend">En pointillés : en formation</p></div>
+      <div class="card"><h3 data-i18n="skills.aiDev">Développement assisté par l'IA</h3><div class="chips">
+        <span class="chip" data-i18n="chip.copilotAgent">GitHub Copilot (mode Agent)</span><span class="chip">Claude Code</span><span class="chip">Claude</span><span class="chip" data-i18n="chip.promptingCode">Prompting pour le code</span>
+      </div></div>
+      <div class="card"><h3>Python &amp; backend</h3><div class="chips">
+        <span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">Django</span><span class="chip">Django REST Framework</span><span class="chip">Flask</span><span class="chip">Celery</span><span class="chip">Pydantic</span>
+        <span class="chip" data-i18n="chip.restApi">API REST</span><span class="chip" data-i18n="chip.modularDesign">Conception modulaire et orientée objet</span>
       </div></div>
       <div class="card"><h3 data-i18n="skills.data">Données</h3><div class="chips">
         <span class="chip">PostgreSQL</span><span class="chip">MySQL</span><span class="chip">MongoDB</span><span class="chip" data-i18n="chip.advancedSql">SQL avancé</span>
         <span class="chip">Pandas</span><span class="chip">NumPy</span><span class="chip" data-i18n="chip.batch">Traitements batch</span>
       </div></div>
-      <div class="card"><h3 data-i18n="skills.delivery">Industrialisation</h3><div class="chips">
-        <span class="chip">Docker</span><span class="chip">Kubernetes</span><span class="chip">Jenkins</span><span class="chip">GitLab CI/CD</span>
-        <span class="chip">GitHub Actions</span><span class="chip">Azure DevOps</span><span class="chip">Linux</span>
+      <div class="card"><h3 data-i18n="skills.quality">Qualité &amp; sécurité</h3><div class="chips">
+        <span class="chip">Pytest</span><span class="chip">Ruff</span><span class="chip">SonarQube</span><span class="chip">pip-audit</span><span class="chip">Dependabot</span><span class="chip" data-i18n="chip.integrationTests">Tests d'intégration</span>
+        <span class="chip" data-i18n="chip.codeReviews">Revues de code</span><span class="chip" data-i18n="chip.securityPatches">Correctifs de sécurité</span><span class="chip" data-i18n="chip.techDebt">Dette technique</span>
       </div></div>
-      <div class="card"><h3 data-i18n="skills.quality">Qualité</h3><div class="chips">
-        <span class="chip">Pytest</span><span class="chip" data-i18n="chip.integrationTests">Tests d'intégration</span><span class="chip">SonarQube</span>
-        <span class="chip" data-i18n="chip.codeReviews">Revues de code</span><span class="chip" data-i18n="chip.techDebt">Dette technique</span>
+      <div class="card"><h3 data-i18n="skills.cicd">Code source &amp; CI/CD</h3><div class="chips">
+        <span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">GitHub Actions</span><span class="chip">Azure DevOps</span><span class="chip">GitLab CI/CD</span><span class="chip">Jenkins</span>
       </div></div>
-      <div class="card"><h3><span data-i18n="skills.genai">IA générative</span> <small style="color:var(--muted);font-weight:400" data-i18n="skills.genaiNote">(en formation)</small></h3><div class="chips">
-        <span class="chip wip">LLM</span><span class="chip wip">RAG</span><span class="chip wip">LangChain</span>
-        <span class="chip wip" data-i18n="chip.agents">Agents</span><span class="chip wip">Embeddings</span><span class="chip wip">ChromaDB</span>
-      </div></div>
-      <div class="card"><h3 data-i18n="skills.aiDev">Développement assisté par l'IA</h3><div class="chips">
-        <span class="chip">Claude Code</span><span class="chip" data-i18n="chip.promptingCode">Prompting pour le code</span>
+      <div class="card"><h3 data-i18n="skills.cloud">Cloud &amp; conteneurs</h3><div class="chips">
+        <span class="chip">Docker</span><span class="chip">Kubernetes</span><span class="chip">Harbor</span><span class="chip">Azure App Service</span><span class="chip">Google Cloud Run</span><span class="chip">Secret Manager</span>
+        <span class="chip">Artifact Registry</span><span class="chip">Linux</span>
       </div></div>
     </div>
   </div>
@@ -243,12 +249,15 @@
     <div class="timeline">
       <div class="job">
         <div class="head"><h3>Société Générale – <span data-i18n="role.pyDevops">Développeur Python / DevOps</span></h3><span class="date">10/2024 – 10/2026</span></div>
-        <p class="ctx" data-i18n="exp.sg.ctx">Plateforme interne de gestion prévisionnelle des effectifs et de pilotage budgétaire, utilisée par plusieurs Business Units.</p>
+        <p class="ctx" data-i18n="exp.sg.ctx">Trois applications web interconnectées, utilisées par plusieurs directions de la banque : pilotage des effectifs et du turnover, prévisions budgétaires.</p>
         <ul>
-          <li data-i18n="exp.sg.li1">Fonctionnalités Django et API REST d'échange avec plusieurs applications internes du groupe.</li>
-          <li data-i18n="exp.sg.li2">Modèle PostgreSQL : index, optimisation des requêtes, procédures SQL sur les écrans critiques.</li>
-          <li data-i18n="exp.sg.li3">Traitements batch et tâches planifiées (Celery) de nettoyage et de mise à jour des données.</li>
-          <li data-i18n="exp.sg.li4">Docker, Jenkins, Harbor, Kubernetes ; support de production et résolution d'incidents.</li>
+          <li data-i18n="exp.sg.li1">Cadrage de deux projets : recueil des besoins, choix des technologies et des bases de données, chiffrage des tâches en Agile/Scrum.</li>
+          <li data-i18n="exp.sg.li2">Refonte complète d'un module central de gestion des effectifs, devenu lourd et instable : réécriture du code et correction de nombreuses anomalies.</li>
+          <li data-i18n="exp.sg.li3">Optimisation des requêtes SQL et des QuerySets (index, réécriture, procédures) : temps de chargement réduit de 10 s à 1 s sur les écrans critiques.</li>
+          <li data-i18n="exp.sg.li4">API REST d'interopérabilité entre les trois applications et avec les systèmes externes de la banque.</li>
+          <li data-i18n="exp.sg.li5">Prévisions financières à partir des budgets historiques ; suivi des entrées, des sorties et des carrières.</li>
+          <li data-i18n="exp.sg.li6">Correctifs de sécurité, montées de version des librairies, réduction de la dette technique.</li>
+          <li data-i18n="exp.sg.li7">Docker, GitLab CI, Jenkins, Harbor, Kubernetes ; Pytest, SonarQube, support de production.</li>
         </ul>
       </div>
       <div class="job">
@@ -256,7 +265,7 @@
         <p class="ctx" data-i18n="exp.saipem.ctx">Plateforme de simulation et de suivi des coûts de projets offshore, conçue de zéro, utilisée par plusieurs centaines d'utilisateurs.</p>
         <ul>
           <li data-i18n="exp.saipem.li1">Pilotage technique d'une équipe de 5 : architecture, organisation des développements, revues de code.</li>
-          <li data-i18n="exp.saipem.li2">Architecture Django et modèle PostgreSQL ; SSO, habilitations, modules de simulation budgétaire.</li>
+          <li data-i18n="exp.saipem.li2">Architecture Django modulaire et modèle PostgreSQL ; SSO, habilitations, modules de simulation budgétaire.</li>
           <li data-i18n="exp.saipem.li3">Intégration de données issues d'autres systèmes d'information ; Azure DevOps, Docker, Azure App Service.</li>
         </ul>
       </div>
@@ -295,10 +304,19 @@
         <div class="chips"><span class="chip">HTML/CSS</span><span class="chip" data-i18n="skills.aiDev">Développement assisté par l'IA</span><span class="chip">GitHub Pages</span></div>
       </div>
       <div class="card project">
-        <span class="status wip" data-i18n="projects.wip">En cours</span>
-        <h3 data-i18n="projects.assistant.title">Assistant IA sur mon parcours</h3>
-        <p data-i18n="projects.assistant.desc">Un assistant qui répond aux questions sur mon expérience à partir de mon CV : RAG avec LangChain, API FastAPI, déploiement conteneurisé et CI/CD.</p>
-        <div class="chips"><span class="chip">FastAPI</span><span class="chip">LangChain</span><span class="chip">RAG</span><span class="chip">Docker</span></div>
+        <span class="status done" data-i18n="projects.live">En ligne</span>
+        <h3 data-i18n="projects.assistant.title">Assistant IA du portfolio – RAG en production</h3>
+        <ul>
+          <li data-i18n="projects.assistant.li1">Pipeline RAG : découpage contextualisé, embeddings Mistral, indexation ChromaDB ; API FastAPI de recherche et de réponse avec attribution des sources.</li>
+          <li data-i18n="projects.assistant.li2">Évaluation automatisée (15 cas : recall@5, exactitude des sources, réponses) ; garde-fous : modération, filtrage des sources, protection contre les hallucinations et l'injection de prompt.</li>
+          <li data-i18n="projects.assistant.li3">Sécurisation de l'API : limitation du nombre de requêtes, en-têtes de sécurité, logs JSON, secrets dans Secret Manager.</li>
+          <li data-i18n="projects.assistant.li4">Industrialisation : Docker non-root, CI GitHub Actions (Ruff, 142 tests, pip-audit), dépendances figées, Dependabot ; déployé sur Google Cloud Run (Paris).</li>
+        </ul>
+        <div class="chips"><span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">Mistral</span><span class="chip">ChromaDB</span><span class="chip">Pydantic</span><span class="chip">Pytest</span><span class="chip">Docker</span><span class="chip">GitHub Actions</span><span class="chip">Google Cloud Run</span><span class="chip">Secret Manager</span></div>
+        <div class="btns">
+          <a class="btn" href="https://github.com/Faiez92/portfolio-assistant" target="_blank" rel="noopener" data-i18n="projects.assistant.code">Voir le code</a>
+          <button class="btn primary" id="try-assistant" type="button" data-i18n="projects.assistant.try">Essayer l'assistant</button>
+        </div>
       </div>
     </div>
   </div>
@@ -313,7 +331,7 @@
       <a class="btn" href="https://linkedin.com/in/mohammed-faiez-abid-409078124" target="_blank" rel="noopener">LinkedIn</a>
       <a class="btn" href="https://github.com/Faiez92" target="_blank" rel="noopener">GitHub</a>
     </div>
-    <p><span data-i18n="footer.text">Diplôme d'ingénieur (Bac+6) – Ingénierie Logicielle &amp; Business Intelligence, IIT (2019) · Anglais courant · © </span><span id="y"></span> Mohamed Faiez ABID</p>
+    <p><span data-i18n="footer.text">Formation IA générative et ingénierie des LLM (en cours, 2026) : LLM, RAG, LangChain, LangGraph, systèmes multi-agents, MCP · Diplôme d'ingénieur (Bac+6) – Ingénierie Logicielle &amp; Business Intelligence, IIT (2019) · Anglais courant · © </span><span id="y"></span> Mohamed Faiez ABID</p>
   </div>
 </footer>
 
@@ -361,8 +379,8 @@
 
   const translations = {
     fr: {
-      'meta.title': 'Mohamed Faiez ABID – Ingénieur Python senior · Backend · Data · IA générative',
-      'meta.description': 'Ingénieur Python senior (7 ans) : backend Django/FastAPI, données, industrialisation CI/CD, IA générative (LLM, RAG, agents).',
+      'meta.title': "Mohamed Faiez ABID – Ingénieur Python senior · IA générative & agentique · Développement assisté par l'IA",
+      'meta.description': "Ingénieur Python senior (7 ans) : backend Python et API REST, IA générative et agentique (assistant RAG en production), développement assisté par l'IA.",
       'lang.button': 'EN',
       'lang.label': 'Passer le site en anglais',
       'theme.toDark': 'Activer le mode sombre',
@@ -373,45 +391,53 @@
       'nav.projects': 'Projets',
       'nav.contact': 'Contact',
       'hero.tag': 'Ouvert à un CDI · Paris / Île-de-France ou full remote',
-      'hero.lead': "Ingénieur Python senior : backend, données et industrialisation. J'apporte la rigueur de la mise en production aux projets d'IA générative (LLM, RAG, agents).",
+      'hero.lead': "Ingénieur Python senior · IA générative & agentique · Développement assisté par l'IA",
       'hero.cta': 'Me contacter',
       'profile.title': 'Profil',
-      'profile.p1a': 'Ingénieur Python avec ',
+      'profile.p1a': 'Ingénieur Python senior avec ',
       'profile.p1b': "7 ans d'expérience",
-      'profile.p1c': " dans la conception, le développement et l'industrialisation d'applications métier pour la banque, l'énergie, l'industrie et le transport. Je pars d'un besoin métier pour concevoir l'architecture, développer et mener la solution jusqu'en production : API, intégration de données issues de plusieurs systèmes, tests, CI/CD, Docker et Kubernetes.",
-      'profile.p2': "J'ai été référent technique d'une équipe de 5 développeurs (choix d'architecture, revues de code, validation des livraisons). Je me forme aujourd'hui à l'IA générative et à l'ingénierie des LLM, avec l'objectif d'appliquer cette culture de la production à des projets d'IA appliquée.",
+      'profile.p1c': ' sur des applications métier en environnement grand compte (banque, énergie, industrie, transport). Expertise Python backend et API REST, de la conception à la mise en production : tests, CI/CD, Docker, Kubernetes.',
+      'profile.p2': "J'ai mis en production un assistant RAG (Mistral, FastAPI, Cloud Run) et je pratique le développement assisté par l'IA (GitHub Copilot en mode Agent, Claude Code). Je me forme aujourd'hui aux systèmes agentiques (LangGraph, systèmes multi-agents, MCP). J'ai été référent technique d'une équipe de 5 développeurs et je mène une veille technologique active sur l'IA générative.",
       'stats.years': '7 ans',
       'stats.yearsLabel': 'de développement Python',
-      'stats.appsLabel': 'applications métier livrées',
       'stats.devsLabel': 'développeurs encadrés techniquement',
-      'stats.degreeLabel': "diplôme d'ingénieur",
+      'stats.sqlLabel': 'temps de chargement SQL sur les écrans critiques',
+      'stats.ragLabel': 'assistant IA en production',
       'skills.title': 'Compétences',
       'skills.data': 'Données',
-      'skills.delivery': 'Industrialisation',
-      'skills.quality': 'Qualité',
-      'skills.genai': 'IA générative',
-      'skills.genaiNote': '(en formation)',
+      'skills.quality': 'Qualité & sécurité',
+      'skills.genai': 'IA générative & agentique',
       'skills.aiDev': "Développement assisté par l'IA",
+      'skills.wipLegend': 'En pointillés : en formation',
+      'skills.cicd': 'Code source & CI/CD',
+      'skills.cloud': 'Cloud & conteneurs',
       'chip.restApi': 'API REST',
       'chip.advancedSql': 'SQL avancé',
       'chip.batch': 'Traitements batch',
       'chip.integrationTests': "Tests d'intégration",
       'chip.codeReviews': 'Revues de code',
       'chip.techDebt': 'Dette technique',
-      'chip.agents': 'Agents',
       'chip.promptingCode': 'Prompting pour le code',
+      'chip.evalGuardrails': 'Évaluation et garde-fous',
+      'chip.multiAgent': 'Systèmes multi-agents',
+      'chip.copilotAgent': 'GitHub Copilot (mode Agent)',
+      'chip.modularDesign': 'Conception modulaire et orientée objet',
+      'chip.securityPatches': 'Correctifs de sécurité',
       'experience.title': 'Expérience',
       'role.pyDevops': 'Développeur Python / DevOps',
       'role.backendLead': 'Développeur Backend Python / Référent technique',
       'role.pyEngineer': 'Ingénieur Développement Python',
-      'exp.sg.ctx': 'Plateforme interne de gestion prévisionnelle des effectifs et de pilotage budgétaire, utilisée par plusieurs Business Units.',
-      'exp.sg.li1': "Fonctionnalités Django et API REST d'échange avec plusieurs applications internes du groupe.",
-      'exp.sg.li2': 'Modèle PostgreSQL : index, optimisation des requêtes, procédures SQL sur les écrans critiques.',
-      'exp.sg.li3': 'Traitements batch et tâches planifiées (Celery) de nettoyage et de mise à jour des données.',
-      'exp.sg.li4': "Docker, Jenkins, Harbor, Kubernetes ; support de production et résolution d'incidents.",
+      'exp.sg.ctx': 'Trois applications web interconnectées, utilisées par plusieurs directions de la banque : pilotage des effectifs et du turnover, prévisions budgétaires.',
+      'exp.sg.li1': 'Cadrage de deux projets : recueil des besoins, choix des technologies et des bases de données, chiffrage des tâches en Agile/Scrum.',
+      'exp.sg.li2': "Refonte complète d'un module central de gestion des effectifs, devenu lourd et instable : réécriture du code et correction de nombreuses anomalies.",
+      'exp.sg.li3': 'Optimisation des requêtes SQL et des QuerySets (index, réécriture, procédures) : temps de chargement réduit de 10 s à 1 s sur les écrans critiques.',
+      'exp.sg.li4': "API REST d'interopérabilité entre les trois applications et avec les systèmes externes de la banque.",
+      'exp.sg.li5': 'Prévisions financières à partir des budgets historiques ; suivi des entrées, des sorties et des carrières.',
+      'exp.sg.li6': 'Correctifs de sécurité, montées de version des librairies, réduction de la dette technique.',
+      'exp.sg.li7': 'Docker, GitLab CI, Jenkins, Harbor, Kubernetes ; Pytest, SonarQube, support de production.',
       'exp.saipem.ctx': "Plateforme de simulation et de suivi des coûts de projets offshore, conçue de zéro, utilisée par plusieurs centaines d'utilisateurs.",
       'exp.saipem.li1': "Pilotage technique d'une équipe de 5 : architecture, organisation des développements, revues de code.",
-      'exp.saipem.li2': 'Architecture Django et modèle PostgreSQL ; SSO, habilitations, modules de simulation budgétaire.',
+      'exp.saipem.li2': 'Architecture Django modulaire et modèle PostgreSQL ; SSO, habilitations, modules de simulation budgétaire.',
       'exp.saipem.li3': "Intégration de données issues d'autres systèmes d'information ; Azure DevOps, Docker, Azure App Service.",
       'exp.stgobain.ctx': "Refonte d'applications industrielles de suivi de la production, de la maintenance et de la qualité.",
       'exp.stgobain.li1': 'Microservices Flask et API REST, optimisation MySQL, Docker Compose et GitLab CI/CD.',
@@ -423,14 +449,18 @@
       'exp.softcatalyst.li1': 'Traitement de gros volumes de données avec Pandas et NumPy ; dashboards et reporting Django.',
       'projects.title': 'Projets',
       'projects.live': 'En ligne',
-      'projects.wip': 'En cours',
       'projects.portfolio.title': 'Ce site portfolio',
       'projects.portfolio.desc': "Conçu et développé avec des outils d'IA générative, puis relu et ajusté à la main. La méthode (outils, prompts, corrections) est documentée dans le dépôt GitHub.",
-      'projects.assistant.title': 'Assistant IA sur mon parcours',
-      'projects.assistant.desc': 'Un assistant qui répond aux questions sur mon expérience à partir de mon CV : RAG avec LangChain, API FastAPI, déploiement conteneurisé et CI/CD.',
+      'projects.assistant.title': 'Assistant IA du portfolio – RAG en production',
+      'projects.assistant.li1': 'Pipeline RAG : découpage contextualisé, embeddings Mistral, indexation ChromaDB ; API FastAPI de recherche et de réponse avec attribution des sources.',
+      'projects.assistant.li2': "Évaluation automatisée (15 cas : recall@5, exactitude des sources, réponses) ; garde-fous : modération, filtrage des sources, protection contre les hallucinations et l'injection de prompt.",
+      'projects.assistant.li3': "Sécurisation de l'API : limitation du nombre de requêtes, en-têtes de sécurité, logs JSON, secrets dans Secret Manager.",
+      'projects.assistant.li4': 'Industrialisation : Docker non-root, CI GitHub Actions (Ruff, 142 tests, pip-audit), dépendances figées, Dependabot ; déployé sur Google Cloud Run (Paris).',
+      'projects.assistant.code': 'Voir le code',
+      'projects.assistant.try': "Essayer l'assistant",
       'contact.title': 'Contact',
       'contact.text': 'Je recherche un CDI chez un client final ou dans une startup, à Paris / Île-de-France ou en full remote.',
-      'footer.text': "Diplôme d'ingénieur (Bac+6) – Ingénierie Logicielle & Business Intelligence, IIT (2019) · Anglais courant · © ",
+      'footer.text': "Formation IA générative et ingénierie des LLM (en cours, 2026) : LLM, RAG, LangChain, LangGraph, systèmes multi-agents, MCP · Diplôme d'ingénieur (Bac+6) – Ingénierie Logicielle & Business Intelligence, IIT (2019) · Anglais courant · © ",
       'chat.launcher': 'Posez une question sur mon parcours',
       'chat.title': 'Assistant IA',
       'chat.close': "Fermer l'assistant",
@@ -452,8 +482,8 @@
       'chat.networkError': "Impossible de joindre l'assistant pour le moment. Vous pouvez me contacter directement : "
     },
     en: {
-      'meta.title': 'Mohamed Faiez ABID – Senior Python Engineer · Backend · Data · Generative AI',
-      'meta.description': 'Senior Python engineer (7 years): Django/FastAPI backend, data, CI/CD and production delivery, generative AI (LLMs, RAG, agents).',
+      'meta.title': 'Mohamed Faiez ABID – Senior Python Engineer · Generative & agentic AI · AI-assisted development',
+      'meta.description': 'Senior Python engineer (7 years): Python backend and REST APIs, generative and agentic AI (RAG assistant in production), AI-assisted development.',
       'lang.button': 'FR',
       'lang.label': 'Switch the site to French',
       'theme.toDark': 'Switch to dark mode',
@@ -464,45 +494,53 @@
       'nav.projects': 'Projects',
       'nav.contact': 'Contact',
       'hero.tag': 'Open to a permanent role · Paris / Île-de-France or fully remote',
-      'hero.lead': 'Senior Python engineer: backend, data and production delivery. I bring production-grade rigour to generative AI projects (LLMs, RAG, agents).',
+      'hero.lead': 'Senior Python Engineer · Generative & agentic AI · AI-assisted development',
       'hero.cta': 'Get in touch',
       'profile.title': 'Profile',
-      'profile.p1a': 'Python engineer with ',
+      'profile.p1a': 'Senior Python engineer with ',
       'profile.p1b': '7 years of experience',
-      'profile.p1c': ' designing, building and industrialising business applications for banking, energy, manufacturing and transport. I start from a business need, design the architecture, build the solution and take it all the way to production: APIs, integration of data from multiple systems, testing, CI/CD, Docker and Kubernetes.',
-      'profile.p2': 'I was the technical lead of a team of 5 developers (architecture decisions, code reviews, release sign-off). I am currently training in generative AI and LLM engineering, with the aim of bringing this production mindset to applied AI projects.',
+      'profile.p1c': ' on business applications for large organisations (banking, energy, manufacturing, transport). Expertise in Python backend and REST APIs, from design to production: testing, CI/CD, Docker, Kubernetes.',
+      'profile.p2': 'I put a RAG assistant into production (Mistral, FastAPI, Cloud Run) and practise AI-assisted development (GitHub Copilot Agent mode, Claude Code). I am currently training in agentic systems (LangGraph, multi-agent systems, MCP). I have been the technical lead of a team of 5 developers, and I keep an active watch on generative AI.',
       'stats.years': '7 years',
       'stats.yearsLabel': 'of Python development',
-      'stats.appsLabel': 'business applications delivered',
       'stats.devsLabel': 'developers led technically',
-      'stats.degreeLabel': 'Engineering degree (6 years of higher education)',
+      'stats.sqlLabel': 'SQL load time on critical screens',
+      'stats.ragLabel': 'AI assistant in production',
       'skills.title': 'Skills',
       'skills.data': 'Data',
-      'skills.delivery': 'DevOps & delivery',
-      'skills.quality': 'Quality',
-      'skills.genai': 'Generative AI',
-      'skills.genaiNote': '(in training)',
+      'skills.quality': 'Quality & security',
+      'skills.genai': 'Generative & agentic AI',
       'skills.aiDev': 'AI-assisted development',
+      'skills.wipLegend': 'Dashed: in training',
+      'skills.cicd': 'Source control & CI/CD',
+      'skills.cloud': 'Cloud & containers',
       'chip.restApi': 'REST APIs',
       'chip.advancedSql': 'Advanced SQL',
       'chip.batch': 'Batch processing',
       'chip.integrationTests': 'Integration testing',
       'chip.codeReviews': 'Code reviews',
       'chip.techDebt': 'Technical debt',
-      'chip.agents': 'Agents',
       'chip.promptingCode': 'Prompting for code',
+      'chip.evalGuardrails': 'Evaluation & guardrails',
+      'chip.multiAgent': 'Multi-agent systems',
+      'chip.copilotAgent': 'GitHub Copilot (Agent mode)',
+      'chip.modularDesign': 'Modular, object-oriented design',
+      'chip.securityPatches': 'Security patches',
       'experience.title': 'Experience',
       'role.pyDevops': 'Python / DevOps Developer',
       'role.backendLead': 'Backend Python Developer / Technical Lead',
       'role.pyEngineer': 'Python Software Engineer',
-      'exp.sg.ctx': 'Internal workforce planning and budget management platform used by several Business Units.',
-      'exp.sg.li1': 'Django features and REST APIs for data exchange with several internal group applications.',
-      'exp.sg.li2': 'PostgreSQL data model: indexing, query optimisation and SQL procedures for critical screens.',
-      'exp.sg.li3': 'Batch processing and scheduled tasks (Celery) for data cleansing and updates.',
-      'exp.sg.li4': 'Docker, Jenkins, Harbor, Kubernetes; production support and incident resolution.',
+      'exp.sg.ctx': 'Three interconnected web applications used by several departments of the bank: workforce and turnover management, budget forecasting.',
+      'exp.sg.li1': 'Scoping of two projects: requirements gathering, choice of technologies and databases, task estimation in Agile/Scrum.',
+      'exp.sg.li2': 'Full rewrite of a central staff-management module that had become heavy and unstable, fixing numerous defects.',
+      'exp.sg.li3': 'SQL query and QuerySet optimisation (indexing, rewriting, procedures): load time cut from 10 s to 1 s on critical screens.',
+      'exp.sg.li4': "Interoperability REST API between the three applications and with the bank's external systems.",
+      'exp.sg.li5': 'Financial forecasting from historical budgets; tracking of staff arrivals, departures and careers.',
+      'exp.sg.li6': 'Security patches, library upgrades and technical debt reduction.',
+      'exp.sg.li7': 'Docker, GitLab CI, Jenkins, Harbor, Kubernetes; Pytest, SonarQube, production support.',
       'exp.saipem.ctx': 'Cost simulation and tracking platform for offshore projects, built from scratch and used by several hundred users.',
       'exp.saipem.li1': 'Technical leadership of a team of 5: architecture, development planning, code reviews.',
-      'exp.saipem.li2': 'Django architecture and PostgreSQL data model; SSO, access control and budget simulation modules.',
+      'exp.saipem.li2': 'Modular Django architecture and PostgreSQL data model; SSO, access control and budget simulation modules.',
       'exp.saipem.li3': 'Integration of data from other information systems; Azure DevOps, Docker, Azure App Service.',
       'exp.stgobain.ctx': 'Redesign of industrial applications for production, maintenance and quality monitoring.',
       'exp.stgobain.li1': 'Flask microservices and REST APIs, MySQL optimisation, Docker Compose and GitLab CI/CD.',
@@ -514,14 +552,18 @@
       'exp.softcatalyst.li1': 'Large-scale data processing with Pandas and NumPy; Django dashboards and reporting.',
       'projects.title': 'Projects',
       'projects.live': 'Live',
-      'projects.wip': 'In progress',
       'projects.portfolio.title': 'This portfolio website',
       'projects.portfolio.desc': 'Designed and built with generative AI tools, then reviewed and refined by hand. The method (tools, prompts, corrections) is documented in the GitHub repository.',
-      'projects.assistant.title': 'AI assistant about my career',
-      'projects.assistant.desc': 'An assistant that answers questions about my experience based on my résumé: RAG with LangChain, a FastAPI API, containerised deployment and CI/CD.',
+      'projects.assistant.title': 'Portfolio AI assistant – RAG in production',
+      'projects.assistant.li1': 'RAG pipeline: contextual chunking, Mistral embeddings, ChromaDB indexing; FastAPI search-and-answer API with source attribution.',
+      'projects.assistant.li2': 'Automated evaluation (15 cases: recall@5, source accuracy, answers); guardrails: moderation, source filtering, protection against hallucinations and prompt injection.',
+      'projects.assistant.li3': 'API hardening: rate limiting, security headers, JSON logs, secrets in Secret Manager.',
+      'projects.assistant.li4': 'Production delivery: non-root Docker image, GitHub Actions CI (Ruff, 142 tests, pip-audit), pinned dependencies, Dependabot; deployed on Google Cloud Run (Paris).',
+      'projects.assistant.code': 'View the code',
+      'projects.assistant.try': 'Try the assistant',
       'contact.title': 'Contact',
       'contact.text': 'I am looking for a permanent role with an end client or a startup, in Paris / Île-de-France or fully remote.',
-      'footer.text': 'Engineering degree (Bac+6) – Software Engineering & Business Intelligence, IIT (2019) · Fluent English · © ',
+      'footer.text': 'Training in generative AI and LLM engineering (ongoing, 2026): LLMs, RAG, LangChain, LangGraph, multi-agent systems, MCP · Engineering degree (Bac+6) – Software Engineering & Business Intelligence, IIT (2019) · Fluent English · © ',
       'chat.launcher': 'Ask about my background',
       'chat.title': 'AI assistant',
       'chat.close': 'Close the assistant',
@@ -785,6 +827,7 @@
     else closeChat();
   });
   chatClose.addEventListener('click', closeChat);
+  document.getElementById('try-assistant').addEventListener('click', openChat);
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && !chatPanel.hidden) closeChat();
   });

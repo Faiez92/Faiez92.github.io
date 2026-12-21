@@ -28,20 +28,20 @@ This site was built with generative AI tools. Each step is one commit:
 
 | Commit | Tool | What was done | What I reviewed or fixed myself |
 |---|---|---|---|
-| `d4082c0` Initial version of the portfolio | Claude | First version of the page from my CV: structure, design and content (profile, skills, experience, projects, contact) | _To fill in_ |
-| `5fd0e00` Add light/dark mode toggle | GitHub Copilot (Agent mode) | Light/dark mode toggle in the navigation bar, based on the system preference and saved in `localStorage` | _To fill in_ |
+| `d4082c0` Initial version of the portfolio | Claude | First version of the page from my CV: structure, design and content (profile, skills, experience, projects, contact) | Chose the sections and what to publish (no phone number on a public site); checked every fact against my CV |
+| `5fd0e00` Add light/dark mode toggle | GitHub Copilot (Agent mode) | Light/dark mode toggle in the navigation bar, based on the system preference and saved in `localStorage` | Reviewed Copilot's changes and tested the toggle in the browser (choice kept after a refresh, mobile width). A bug (both icons visible) slipped through and was fixed later in `acd1858` |
 | `e714349` Add FR/EN language switch | Claude Code | FR/EN switch next to the theme toggle, English translation of all visible text, page title and meta description, browser-language detection, choice saved in `localStorage`, translated theme toggle label | Asked Claude Code to present its plan before changing anything |
-| `5972c4b` Document AI-assisted development process in README | Claude Code | README rewritten in English with a French summary: features, tech choices, this table and the GitHub Pages deployment steps | _To fill in_ |
-| `acd1858` Fix theme toggle showing both sun and moon icons | Claude Code | Fix for a bug from the light/dark mode commit, spotted on screenshots: both theme icons were always visible | _To fill in_ |
-| `2e301ab` Add AI assistant chat widget | Claude Code | Floating chat widget connected to the assistant API: answers with their sources, example questions, loading and cold-start messages, error handling, FR/EN and light/dark support, keyboard accessibility, API text rendered as plain text | _To fill in_ |
-| `dc4697e` Point chat widget to the production Cloud Run API | _To fill in_ | Chat widget connected to the production API on Google Cloud Run | _To fill in_ |
+| `5972c4b` Document AI-assisted development process in README | Claude Code | README rewritten in English with a French summary: features, tech choices, this table and the GitHub Pages deployment steps | Checked that the text matched what was actually done |
+| `acd1858` Fix theme toggle showing both sun and moon icons | Claude Code | Fix for a bug from the light/dark mode commit, spotted on screenshots: both theme icons were always visible | Reviewed the cause (the `hidden` property has no effect on an `<svg>` element) and checked the fix in both themes |
+| `2e301ab` Add AI assistant chat widget | Claude Code | Floating chat widget connected to the assistant API: answers with their sources, example questions, loading and cold-start messages, error handling, FR/EN and light/dark support, keyboard accessibility, API text rendered as plain text | Tested it on the live site, on desktop and on my phone over 4G; found that the API address was still a placeholder (fixed in `dc4697e`) |
+| `dc4697e` Point chat widget to the production Cloud Run API | None (manual edit) | Chat widget connected to the production API on Google Cloud Run | Replaced the placeholder with the production Cloud Run URL myself, then checked the chat on the live site |
 | `3204725` Update site content from new CV | Claude Code | Headline, profile, stats, skills, Société Générale and SAIPEM experience, assistant project card (now live, with a "Try the assistant" button) and training, in French and English | Asked Claude Code to present its plan before editing; chose to leave out internal team and module names and my employer's name, and decided which skills to mark as in training |
 
 ### Examples of prompts used
 
 - "Génère un site portfolio en une seule page HTML, sans dépendance, à partir de mon CV : profil, compétences, expérience, projets, contact."
 - "In index.html, add a FR/EN language switch in the navigation bar, next to the theme toggle. […] Keep a single HTML file with no external dependency: store translations in a JS object and use data-i18n attributes. […] Show me the plan before editing."
-- _To fill in_
+- "Add an AI assistant chat widget to index.html […] Render all API text with `textContent`, never `innerHTML` (XSS protection). […] No external dependency; keep a single HTML file. Don't change anything else."
 
 ## Deploying to GitHub Pages
 
